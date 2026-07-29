@@ -1,0 +1,662 @@
+body {
+    color: #000000;
+}
+
+.menu-wrapper:before {
+    background: #000000;
+}
+
+
+.admin__menu .level-0 > a:before,
+.admin__menu .level-0 > a {
+    color: #fff;
+}
+
+.page-layout-admin-login {
+    background-color: #000000;
+    color: #000000;
+    text-align: center;
+}
+
+.page-layout-admin-login .admin__legend {
+    font-weight: normal;
+    font-size: 24px;
+    text-transform: uppercase;
+    color: #000000;
+    border: none;
+    position: relative;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.page-layout-admin-login .page-wrapper {
+    padding: 40px 30px 50px;
+    border: 0 none;
+}
+
+.login-footer {
+    color: #fff;
+    background-color: #fa5c00;
+    margin: 0;
+    font-size: 14px;
+    padding: 20px;
+}
+
+.page-layout-admin-login .action-primary {
+    background-image: none;
+    background: #fa5c00;
+    color: #fff;
+    cursor: pointer;
+    display: inline-block;
+    padding: 0 15px;
+    font-size: 15px;
+    min-width: 150px;
+    border: none;
+    height: 50px;
+    line-height: 50px;
+    box-sizing: border-box;
+    vertical-align: middle;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 0;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+    text-shadow: none;
+}
+
+.page-layout-admin-login .action-primary:hover {
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    box-shadow: none;
+}
+
+.page-layout-admin-login .action-primary:focus {
+    box-shadow: none;
+}
+
+.links a {
+    color: #fa5c00;
+    text-decoration: underline;
+    -webkit-transition: all 0.5s ease;
+    -moz-transition: all 0.5s ease;
+    transition: all 0.5s ease;
+}
+
+.links a:hover {
+    color: #000000;
+    text-decoration: none;
+}
+
+.adminhtml-auth-login .form-actions .links {
+    text-align: right;
+}
+
+.adminhtml-auth-login .form-actions {
+    display: block;
+    margin: 0;
+}
+
+.adminhtml-auth-login .form-actions:after {
+    clear: both;
+    display: block;
+    content: "";
+}
+
+.adminhtml-auth-login .form-actions > div {
+    float: left;
+    vertical-align: top;
+    margin: 0;
+    padding: 0 !important;
+    width: 50%;
+}
+
+.adminhtml-auth-login .form-actions > div:first-child {
+    text-align: left;
+}
+
+.adminhtml-auth-login .form-actions > div:nth-child(2) {
+    text-align: right;
+}
+
+.adminhtml-auth-login input,
+.adminhtml-auth-forgotpassword input {
+    height: 50px;
+    width: 100%;
+    border: solid 1px #000000;
+    font-size: 14px;
+    color: #000000;
+}
+
+input {
+    border: solid 1px #000000;
+    font-size: 14px;
+    color: #000000;
+}
+
+input[type=text]::-webkit-input-placeholder,
+input[type=email]::-webkit-input-placeholder,
+input[type=password]::-webkit-input-placeholder,
+input[type=number]::-webkit-input-placeholder {
+    /* Chrome/Opera/Safari */
+    font-size: 14px;
+    color: #000000;
+    text-transform: capitalize;
+}
+
+input[type=text]::-moz-placeholder,
+input[type=email]::-moz-placeholder,
+input[type=password]::-moz-placeholder,
+input[type=number]::-moz-placeholder {
+    /* Firefox 19+ */
+    font-size: 14px;
+    color: #000000;
+    text-transform: capitalize;
+}
+
+input[type=text]::-ms-placeholder,
+input[type=email]::-ms-placeholder,
+input[type=password]::-ms-placeholder,
+input[type=number]::-ms-placeholder {
+    /* IE 10+ */
+    font-size: 14px;
+    color: #000000;
+    text-transform: capitalize;
+}
+
+input[type=text]:-moz-placeholder,
+input[type=email]:-moz-placeholder,
+input[type=password]:-moz-placeholder,
+input[type=number]:-moz-placeholder {
+    /* Firefox 18- */
+    font-size: 14px;
+    color: #000000;
+    text-transform: capitalize;
+}
+
+.admin__menu .submenu .column:only-of-type .submenu-group-title,
+.admin__menu .level-0 > .submenu > ul > .level-1:only-of-type > .submenu-group-title {
+    display: block !important;
+}
+
+/**************************************/
+.menu-wrapper .logo {
+    height: auto;
+}
+
+.action-advanced-reports {
+    background-color: #000000;
+    border-color: #000000;
+}
+
+.action-advanced-reports:hover,
+.action-advanced-reports:active,
+.action-advanced-reports:focus {
+    background-color: #fa5c00;
+    border-color: #fa5c00;
+    box-shadow: 0 0 0 1px #fa5c00;
+    color: #fff;
+}
+
+.action-primary {
+    background-color: #fa5c00;
+    border-color: #fa5c00;
+    color: #fff;
+    text-shadow: none;
+}
+
+.action-primary:hover,
+.action-primary:active,
+.action-primary:focus {
+    background-color: #000000;
+    border-color: #000000;
+    box-shadow: 0 0 0 1px #000000;
+    color: #fff;
+}
+
+.action-secondary {
+    background-color: #000000;
+    border-color: #000000;
+    text-shadow: none;
+}
+
+.action-secondary:hover,
+.action-secondary:active,
+.action-secondary:focus {
+    background-color: #fa5c00;
+    border-color: #fa5c00;
+    box-shadow: 0 0 0 1px #fa5c00;
+    color: #fff;
+}
+
+.dashboard-item-primary:first-child .dashboard-sales-value,
+.dashboard-totals-item:first-child .price {
+    color: #fa5c00;
+}
+
+.tabs-horiz .ui-state-active .ui-tabs-anchor {
+    border-top: 0.4rem solid #fa5c00;
+}
+
+.admin__menu .level-0._active > a {
+    background-color: #fa5c00;
+}
+
+.admin__menu .level-0:hover > a {
+    background-color: #fa5c00;
+}
+
+.admin__menu .submenu .parent .submenu-group-title {
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(0, 0, 0, .4);
+    font-size: 1.5rem;
+}
+
+.admin__menu [class*=level-]:not(.level-0) a:hover {
+    background: #fa5c00;
+}
+
+.page-title {
+    text-transform: uppercase;
+    color: #000000;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.abs-action-primary,
+button.primary,
+.page-actions > button.action-primary,
+.page-actions .page-actions-buttons > button.action-primary,
+.page-actions .page-actions-buttons > .action.action-primary,
+.page-actions > button.primary,
+.page-actions .page-actions-buttons > button.primary,
+.page-actions .page-actions-buttons > .action.primary,
+.page-actions .page-actions.floating-header > button.action-primary,
+.page-actions .page-actions.floating-header > .action.action-primary,
+.page-actions .page-actions.floating-header > button.primary,
+.page-actions .page-actions.floating-header > .action.primary,
+.block-footer .action-add.primary,
+.page-actions > .block-footer .action-add.action-primary,
+.page-actions .page-actions-buttons > .block-footer .action-add.action-primary,
+.page-actions > .block-footer .action-add.primary,
+.page-actions .page-actions-buttons > .block-footer .action-add.primary {
+    background-color: #fa5c00;
+    border-color: #fa5c00;
+    color: #fff;
+    text-shadow: none;
+}
+
+.abs-action-primary:hover,
+.abs-action-primary:active,
+.abs-action-primary:focus,
+button.primary:hover,
+button.primary:active,
+button.primary:focus,
+.page-actions > button.action-primary:hover,
+.page-actions > button.action-primary:active,
+.page-actions > button.action-primary:focus,
+.page-actions .page-actions-buttons > button.action-primary:hover,
+.page-actions .page-actions-buttons > button.action-primary:active,
+.page-actions .page-actions-buttons > button.action-primary:focus,
+.page-actions .page-actions-buttons > .action.action-primary:hover,
+.page-actions .page-actions-buttons > .action.action-primary:active,
+.page-actions .page-actions-buttons > .action.action-primary:focus,
+.page-actions > button.primary:hover,
+.page-actions > button.primary:active,
+.page-actions > button.primary:focus,
+.page-actions .page-actions-buttons > button.primary:hover,
+.page-actions .page-actions-buttons > button.primary:active,
+.page-actions .page-actions-buttons > button.primary:focus,
+.page-actions .page-actions-buttons > .action.primary:hover,
+.page-actions .page-actions-buttons > .action.primary:active,
+.page-actions .page-actions-buttons > .action.primary:focus,
+.page-actions .page-actions.floating-header > button.action-primary:hover,
+.page-actions .page-actions.floating-header > button.action-primary:active,
+.page-actions .page-actions.floating-header > button.action-primary:focus,
+.page-actions .page-actions.floating-header > .action.action-primary:hover,
+.page-actions .page-actions.floating-header > .action.action-primary:active,
+.page-actions .page-actions.floating-header > .action.action-primary:focus,
+.page-actions .page-actions.floating-header > button.primary:hover,
+.page-actions .page-actions.floating-header > button.primary:active,
+.page-actions .page-actions.floating-header > button.primary:focus,
+.page-actions .page-actions.floating-header > .action.primary:hover,
+.page-actions .page-actions.floating-header > .action.primary:active,
+.page-actions .page-actions.floating-header > .action.primary:focus,
+.block-footer .action-add.primary:hover,
+.block-footer .action-add.primary:active,
+.block-footer .action-add.primary:focus,
+.page-actions > .block-footer .action-add.action-primary:hover,
+.page-actions > .block-footer .action-add.action-primary:active,
+.page-actions > .block-footer .action-add.action-primary:focus,
+.page-actions .page-actions-buttons > .block-footer .action-add.action-primary:hover,
+.page-actions .page-actions-buttons > .block-footer .action-add.action-primary:active,
+.page-actions .page-actions-buttons > .block-footer .action-add.action-primary:focus,
+.page-actions > .block-footer .action-add.primary:hover,
+.page-actions > .block-footer .action-add.primary:active,
+.page-actions > .block-footer .action-add.primary:focus,
+.page-actions .page-actions-buttons > .block-footer .action-add.primary:hover,
+.page-actions .page-actions-buttons > .block-footer .action-add.primary:active,
+.page-actions .page-actions-buttons > .block-footer .action-add.primary:focus {
+    background-color: #000000;
+    border-color: #000000;
+    box-shadow: 0 0 0 1px #000000;
+    color: #ffffff;
+}
+
+.action-tertiary,
+.downloadable-form .action-add,
+.field-vat-number .action-default,
+.order-billing-method-summary .action-default,
+.order-shipping-method-summary .action-default,
+.order-shipping-method-info .action-default {
+    color: #fa5c00;
+}
+
+.action-tertiary:active,
+.action-tertiary:hover,
+.action-tertiary:focus,
+.downloadable-form .action-add:active,
+.downloadable-form .action-add:hover,
+.downloadable-form .action-add:focus,
+.field-vat-number .action-default:active,
+.field-vat-number .action-default:hover,
+.field-vat-number .action-default:focus,
+.order-shipping-method-summary .action-default:active,
+.order-shipping-method-summary .action-default:hover,
+.order-shipping-method-summary .action-default:focus,
+.order-shipping-method-info .action-default:active,
+.order-shipping-method-info .action-default:hover,
+.order-shipping-method-info .action-default:focus {
+    text-decoration: none;
+    color: #000000;
+}
+
+.admin__page-nav-item._active,
+.admin__page-nav-item.ui-state-active {
+    border-color: #fa5c00;
+}
+
+a {
+    color: #fa5c00;
+}
+
+a:hover {
+    color: #000000;
+}
+
+admin__control-text:focus,
+.admin__control-select:focus,
+.admin__control-multiselect:focus,
+.admin__control-file:active + .admin__control-file-label:before,
+.admin__control-file:focus + .admin__control-file-label:before,
+.admin__control-textarea:focus,
+.admin__control-addon [class*=admin__control-][class]:focus ~ [class*=admin__addon-]:last-child:before,
+.selectmenu._focus,
+.selectmenu._focus .selectmenu-toggle:before,
+[class*=adminhtml-giftwrapping-] .field-base_price .admin__control-addon [class*=admin__control-][class]:focus ~ .addafter:last-child:before,
+.ui-datepicker .ui-datepicker-title select:focus {
+    border-color: #000000;
+}
+
+.data-grid .data-grid-th._sortable:focus,
+.data-grid .data-grid-th._sortable:hover {
+    background: #fa5c00;
+}
+
+.nav-bar-outer-actions .action-default {
+    background: #000000;
+    border-color: #000000;
+    color: #fff;
+}
+
+.nav-bar-outer-actions .action-default:hover,
+.nav-bar-outer-actions .action-default:focus {
+    background: #fa5c00;
+    border-color: #fa5c00;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid #fa5c00;
+}
+
+.admin__data-grid-wrap-static .data-grid-checkbox-cell-inner {
+    display: block;
+}
+
+/*
+.action-default,
+button,
+.block-footer .action-add,
+.block-footer .action-add { background: #000000; border-color: #000000; color: #fff; }
+.action-default:hover,
+button:hover,
+.action-default:active,
+button:active,
+.action-default:focus,
+button:focus,
+.block-footer .action-add:hover,
+.block-footer .action-add:active,
+.block-footer .action-add:focus { background: #fa5c00; border-color: #fa5c00; color: #000000; text-decoration: none; border-bottom:1px solid #fa5c00; }
+
+
+
+.data-grid-filters-action-wrap .action-default:before { color: #fff; }
+.data-grid-filters-action-wrap .action-default:hover:before { color: #000000; }
+*/
+.bulky-item svg {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.actions-split.active,
+.actions-split._active,
+.actions-split:hover {
+    box-shadow: none;
+}
+
+.admin__control-text:focus,
+.admin__control-select:focus,
+.admin__control-multiselect:focus,
+.admin__control-file:active + .admin__control-file-label:before,
+.admin__control-file:focus + .admin__control-file-label:before,
+.admin__control-textarea:focus,
+.admin__control-addon [class*='admin__control-'][class]:focus ~ [class*='admin__addon-']:last-child:before,
+.selectmenu._focus,
+.selectmenu._focus .selectmenu-toggle:before,
+[class*='adminhtml-giftwrapping-'] .field-base_price .admin__control-addon [class*='admin__control-'][class]:focus ~ .addafter:last-child:before,
+.ui-datepicker .ui-datepicker-title select:focus {
+    border-color: #000000;
+}
+
+.admin__action-dropdown-menu,
+.admin-user._active .admin__action-dropdown,
+.admin-user.active .admin__action-dropdown,
+.search-global-field._active .search-global-input,
+.admin__action-dropdown-wrap.active .admin__action-dropdown,
+.admin__action-dropdown-wrap._active .admin__action-dropdown,
+.notifications-wrapper.active .notifications-action {
+    border-color: #000000;
+}
+
+.notifications-entry-title {
+    color: #fa5c00;
+}
+
+.admin__scope-old label.mage-error {
+    background: #e02b27;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    width: 100%;
+    max-width: 226px;
+}
+
+.message-system-short button,
+.action-select-wrap .action-select,
+.data-grid-search-control-wrap .action-submit {
+    color: #000000;
+}
+
+.admin__scope-old input[type=text]:focus,
+.admin__scope-old input[type=password]:focus,
+.admin__scope-old input[type=datetime]:focus,
+.admin__scope-old input[type=datetime-local]:focus,
+.admin__scope-old input[type=date]:focus,
+.admin__scope-old input[type=month]:focus,
+.admin__scope-old input[type=time]:focus,
+.admin__scope-old input[type=week]:focus,
+.admin__scope-old input[type=number]:focus,
+.admin__scope-old input[type=range]:focus,
+.admin__scope-old input[type=email]:focus,
+.admin__scope-old input[type=url]:focus,
+.admin__scope-old input[type=search]:focus,
+.admin__scope-old input.search:focus,
+.admin__scope-old input[type=tel]:focus,
+.admin__scope-old input[type=color]:focus,
+.admin__scope-old textarea:focus,
+.admin__scope-old select:focus {
+    border-color: #000000;
+}
+
+.ui-datepicker:before {
+    border-color: #000000;
+}
+
+.ui-datepicker .ui-datepicker-buttonpane button,
+.ui-datepicker .ui-datepicker-buttonpane .block-footer .action-add {
+    color: #fa5c00;
+}
+
+.action-multicheck-wrap .action-multicheck-toggle {
+    background: #e3e3e3;
+    border-color: #adadad;
+}
+
+.admin__action-dropdown {
+    border: 0 !important;
+}
+
+.admin__data-grid-action-bookmarks .admin__action-dropdown-menu .action-dropdown-menu-action > a {
+    color: #000000 !important;
+}
+
+span.delete-image {
+    display: block;
+    margin: 10px 0;
+    line-height: 22px;
+}
+
+span.delete-image .checkbox {
+    margin-top: 0 !important;
+}
+
+.admin__scope-old .control .input-file {
+    margin-top: 0;
+    vertical-align: top;
+}
+
+button.action-close:focus {
+    border: 0 !important;
+}
+
+
+.abs-action-wrap-triangle-right .action-primary:hover:after,
+.abs-action-wrap-triangle-right .action-primary:active:after,
+.abs-action-wrap-triangle-right .action-primary:focus:after,
+.action-wrap-next .action-primary:hover:after,
+.action-wrap-next .action-primary:active:after,
+.action-wrap-next .action-primary:focus:after {
+    border-left-color: #fa5c00 !important;
+}
+
+.abs-action-wrap-triangle-right .action-primary:after,
+.action-wrap-next .action-primary:after {
+    border-color: transparent transparent transparent #000000 !important;
+}
+
+.abs-action-wrap-triangle-left .action-default:before,
+.abs-action-wrap-triangle-left .action-default:after,
+.action-wrap-prev .action-default:before,
+.action-wrap-prev .action-default:after {
+    border-color: transparent #000000 transparent transparent;
+}
+
+.abs-action-wrap-triangle-left .action-default:before,
+.action-wrap-prev .action-default:before {
+    border-right-color: #fa5c00 !important;
+}
+
+.abs-action-wrap-triangle-left .action-default:hover:after,
+.abs-action-wrap-triangle-left .action-default:active:after,
+.abs-action-wrap-triangle-left .action-default:focus:after,
+.action-wrap-prev .action-default:hover:after,
+.action-wrap-prev .action-default:active:after,
+.action-wrap-prev .action-default:focus:after {
+    border-right-color: #fa5c00;
+}
+
+.data-grid-filters-action-wrap .action-default._active:after {
+    background-color: #fa5c00;
+}
+
+.store-scope .admin__legend .admin__field-tooltip,
+.tree-store-scope [class*='field-w'].admin__field,
+.tree-store-scope [class*='field-sg'].admin__field {
+    margin: 0 !important;
+}
+
+/*.brochure-index-add .admin__fieldset > .admin__field:nth-child(5) .file-uploader .admin__field-note > span {
+    background: #000;
+    display: inline-block;
+    color: #fff;
+    padding: 10px;
+}*/
+
+/*
+.sticky-header .data-grid-filters-actions-wrap .action-default { background-color: #000000 !important; }
+.data-grid-filters-action-wrap .action-default:hover { background-color: #fa5c00 !important; }
+*/
+
+@-moz-keyframes fade {
+    0% {
+        background-color: #fa5c00;
+    }
+
+    100% {
+        background-color: #ffffff;
+    }
+}
+
+@-webkit-keyframes fade {
+    0% {
+        background-color: #fa5c00;
+    }
+
+    100% {
+        background-color: #ffffff;
+    }
+}
+
+@-ms-keyframes fade {
+    0% {
+        background-color: #fa5c00;
+    }
+
+    100% {
+        background-color: #ffffff;
+    }
+}
+
+@keyframes fade {
+    0% {
+        background-color: #fa5c00;
+    }
+
+    100% {
+        background-color: #ffffff;
+    }
+}

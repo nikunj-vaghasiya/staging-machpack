@@ -1,0 +1,12 @@
+{
+    "name": "ulmod/module-advancedbreadcrumbs",
+    "description": "Advanced Breadcrumbs for Magento 2 by Ulmod",
+    "type": "magento2-module",
+    "version": "2.2.2",
+    "autoload": {
+        "files": [ "registration.php" ],
+        "psr-4": {
+            "Ulmod\\AdvancedBreadcrumbs\\": ""
+        }
+    }
+}

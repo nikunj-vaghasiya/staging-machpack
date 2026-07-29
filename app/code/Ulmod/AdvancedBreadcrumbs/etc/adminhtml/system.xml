@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="ulmod_extensions" translate="label" sortOrder="8888888">
+            <label>Ulmod Extensions</label>
+        </tab>		
+        <section id="umseo_advancedbreadcrumbs" translate="label" type="text" sortOrder="370" showInDefault="1" showInWebsite="1" showInStore="1">
+		   <class>separator-top</class>
+            <label>SEO Advanced Breadcrumbs</label>
+            <tab>ulmod_extensions</tab>
+            <resource>Ulmod_AdvancedBreadcrumbs::config_advancedbreadcrumbs</resource>		
+            <group id="breadcrumbs" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Breadcrumbs On Product Page</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label><![CDATA[Enable For Product Page]]></label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the product page and override the default Magento breadcrumbs]]></comment>
+                </field>
+                <field id="type" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label><![CDATA[Breadcrumbs Type]]></label>
+                    <source_model>Ulmod\AdvancedBreadcrumbs\Model\Source\Type</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="by_category_priority" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label><![CDATA[Use Category Priority For Breadcrumbs?]]></label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes', the priority of the categories set under the <strong> MARKETING → SEO Advanced Breadcrumbs by Ulmod → Breadcrumbs Priority for Category</strong> setting will be used to select the breadcrumbs]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+			<group id="breadcrumbs_on_checkout" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Breadcrumbs On Checkout Page</label>
+                <field id="cart" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Checkout Cart Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>
+                <field id="index" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Checkout Index Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>
+                <field id="success" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Checkout Success Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                                
+            </group>
+            <group id="breadcrumbs_on_contact" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Breadcrumbs On Contact Page</label>
+                <field id="index" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                               
+            </group>
+            <group id="breadcrumbs_on_compare_wishlist" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Breadcrumbs On Compare and Wishlist Page</label>
+                <field id="compare" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Compare Products Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                
+                <field id="wishlist_index" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For My Wish List Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>  
+                <field id="wishlist_share" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Wish List Sharing Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                                                             
+            </group>  
+            <group id="breadcrumbs_on_customer" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Breadcrumbs On Customer Page</label>
+                <field id="account_create" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Create Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>  
+                <field id="account_login" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Login Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="account_confirmation" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Confirmation Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                   
+                 <field id="account_createpassword" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Set a New Password Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                              
+                <field id="account_forgotpassword" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Forgot Password Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="account_index" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Dashboard Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="account_edit" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Edit Information Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>  
+                <field id="address_form" translate="label comment" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Edit Address Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="address_index" translate="label comment" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Address Book Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="downloadable_products" translate="label comment" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For My Downloadable Products Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="sales_order_history" translate="label comment" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For My Orders Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="sales_order_view" translate="label comment" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Order Information Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="review_index" translate="label comment" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Product Reviews Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="review_view" translate="label comment" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Product Details Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="paypal_billing_agreement" translate="label comment" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Billing Agreements Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+                <field id="vault_cards_listaction" translate="label comment" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Stored Payment Methods Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field>                    
+                <field id="newsletter_manage" translate="label comment" type="select" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable For Newsletter Subscription Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[If 'Yes' the breadcrumbs will be added on the page]]></comment>
+                </field> 
+            </group>			
+        </section>
+    </system>
+</config>

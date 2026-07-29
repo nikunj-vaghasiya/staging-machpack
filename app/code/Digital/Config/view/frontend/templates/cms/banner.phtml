@@ -1,0 +1,12 @@
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<?php $cmsBanner = $this->helper('Digital\Config\Helper\Data')->getCmsPageBanner(); ?>
+<?php $cmsPageTitle = $this->helper('Digital\Config\Helper\Data')->getCmsPageTitle(); ?>
+<?php $showBanner = $this->helper('Digital\Config\Helper\Data')->getShowBanner(); ?>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+<?php if ($cmsBanner && $showBanner):?>
+<div class="category-image">
+    <img src="<?= /* @noEscape */ $cmsBanner ?>"
+     alt="<?= /* @noEscape */ $cmsPageTitle; ?>"
+     title="<?= /* @noEscape */ $cmsPageTitle; ?>" />
+</div>
+<?php endif;?>

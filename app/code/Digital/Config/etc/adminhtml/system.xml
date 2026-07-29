@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="digital" translate="label" sortOrder="1000000" class="digital-tab">
+            <label>23 Digital Settings</label>
+        </tab>
+        <section id="digitalconfig" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>General Configuration</label>
+            <tab>digital</tab>
+            <resource>Digital_Config::digital_config</resource>
+            <group id="footer_links" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Footer Configuration</label>
+                <field id="store_email" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Contact Us Email</label>
+                </field>
+                <!-- <field id="footer_logo" translate="label comment" type="image" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Logo</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">logo/footer</upload_dir>
+                    <base_url type="media" scope_info="1">logo/footer</base_url>
+                </field> -->
+                <field id="footer_payment_logo" translate="label comment" type="image" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Footer Payment Logo</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">logo/footer</upload_dir>
+                    <base_url type="media" scope_info="1">logo/footer</base_url>
+                </field>
+                <field id="linkedin_link" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Linkedin Link</label>
+                </field>
+                <field id="youtube_link" translate="label" type="text" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Youtube Link</label>
+                </field>
+                <field id="facebook_link" translate="label" type="text" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Facebook Link</label>
+                </field>
+                <field id="insta_link" translate="label" type="text" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Instagram Link</label>
+                </field>
+            </group>
+            <group id="icons" translate="label" type="text" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>SVG Icons</label>
+                <field id="logoin_icon" translate="label" type="textarea" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Sign In Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="contact_icon" translate="label" type="textarea" sortOrder="2" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Contact Us Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="email_icon" translate="label" type="textarea" sortOrder="3" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Email Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="cart_icon" translate="label" type="textarea" sortOrder="5" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cart Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="svg_backto_top" translate="label" type="textarea" sortOrder="6" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Back To Top Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="linkedin_icon" translate="label" type="textarea" sortOrder="7" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Linkedin Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="youtube_icon" translate="label" type="textarea" sortOrder="8" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Youtube Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="facebook_icon" translate="label" type="textarea" sortOrder="9" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Facebook Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="insta_icon" translate="label" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Instagram Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="increment_icon" translate="label" type="textarea" sortOrder="11" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Increment Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="decrement_icon" translate="label" type="textarea" sortOrder="12" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Decrement Icon</label>
+                    <comment>Add SVG Code</comment>
+                </field>
+                <field id="bulky_item_icon" translate="label" type="textarea" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bulky Item Icon</label>
+                </field>
+                <field id="edit_icon" translate="label" type="textarea" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Edit Item Icon</label>
+                </field>
+                <field id="remove_icon" translate="label" type="textarea" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Remove Item Icon</label>
+                </field>
+            </group>
+            <group id="view" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>CMS Page Banner Image</label>
+                <field id="cms_banner" translate="label" type="Magento\Config\Block\System\Config\Form\Field\File" sortOrder="2" showInDefault="1" showInWebsite="1" >
+                    <label>CMS Banner Image</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\File</backend_model>
+                    <upload_dir config="system" scope_info="1">wysiwyg/cms</upload_dir>
+                    <comment><![CDATA[Image Dimension : 1920px * 250px]]></comment>
+                </field>
+            </group>
+            <!-- <group id="home_brand" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Brand Configuration</label>
+                <field id="brand_first" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" >
+                    <label>Display As First</label>
+                    <comment>Please select a brand which you want to display as First.</comment>
+                    <source_model>Digital\Config\Model\Config\Source\Brandname</source_model>
+                </field>
+                <field id="brand_last" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" >
+                    <label>Display As Last</label>
+                    <comment>Please select a brand which you want to display as Last.</comment>
+                    <source_model>Digital\Config\Model\Config\Source\Brandname</source_model>
+                </field>
+            </group> -->
+            <group id="home_topmenu" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Top Menu Ad Configuration</label>
+                <field id="ad_title" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" >
+                    <label>Ad Image Title</label>
+                </field>
+                <field id="ad_url" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ad Image URL</label>
+                </field>
+                <field id="ad_banner" translate="label" type="Magento\Config\Block\System\Config\Form\Field\File" sortOrder="2" showInDefault="1" showInWebsite="1" >
+                    <label>Ad Image Banner</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\File</backend_model>
+                    <upload_dir config="system" scope_info="1">wysiwyg/ad</upload_dir>
+                    <comment><![CDATA[Image Dimension : 480px x 340px]]></comment>
+                </field>
+            </group>
+            <group id="main_category" translate="label" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Main Category Configuration</label>
+                <field id="grid_per_page" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Main Category Per Page Values</label>
+                    <comment>Comma-separated.</comment>
+                    <validate>validate-per-page-value-list</validate>
+                </field>
+                <field id="category_list_limit" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Main Category List Page Limit</label>
+                    <comment>Enter category item limit show on main category list page.</comment>
+                </field>
+            </group>
+            <group id="cart_bulky" translate="label" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1">
+                  <label>Bulky Item Configuration</label>
+                  <field id="message" translate="label" type="text" sortOrder="40" showInDefault="1"
+                         showInWebsite="1" showInStore="1">
+                      <label>Message</label>
+                  </field>
+              </group>
+        </section>
+    </system>
+</config>

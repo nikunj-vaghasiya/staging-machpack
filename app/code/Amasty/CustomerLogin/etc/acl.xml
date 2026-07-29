@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Login as Customer for Magento 2
+ */-->
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Customer::customer">
+                    <resource id="Amasty_CustomerLogin::customer_login" title="Amasty Login as Customer">
+                        <resource id="Amasty_CustomerLogin::admin_login" title="Login as Customer Permission" sortOrder="40"/>
+                        <resource id="Amasty_CustomerLogin::admin_login_log" title="Login Grid" sortOrder="50"/>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Amasty_CustomerLogin::amcustomerlogin_settings" title="Amasty Login as Customer" sortOrder="12153" />
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

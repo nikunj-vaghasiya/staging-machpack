@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/product-detail.css"/>
+    </head>
+    <body>
+        <referenceBlock name="page.main.title" remove="true" />
+        <referenceBlock name="product.info.sku" remove="true" />
+        <referenceBlock name="view.addto.compare" remove="true" />
+        <referenceBlock name="product.attributes" remove="true" />
+        <referenceBlock name="product.info.overview" remove="true" />
+        <referenceBlock name="related.post.tab" remove="true" />
+        <!-- <referenceBlock name="product.info.review" remove="true"/> -->
+        <!-- <referenceBlock name="product.info.details" remove="true"/> -->
+        <referenceBlock name="product.info.amshopby.morefrom" remove="true"/>
+        <!-- <referenceBlock name="reviews.tab" remove="true"/> -->
+        <referenceContainer name="main">
+            <container name="column.main.combine" htmlTag="div" htmlClass="product-info-custom" before="-"/>
+            <block class="Magento\Catalog\Block\Product\View" name="device.setion" template="Magento_Catalog::product/view/device.phtml" before="-" />
+        </referenceContainer>
+        <referenceContainer name="product.info.main">
+            <block class="Magento\Catalog\Block\Product\View" name="brand_image" template="Magento_Catalog::product/view/brandImage.phtml" />
+            <container name="product.info.header" htmlTag="div" htmlClass="product-info-header" before="-">
+                    <container name="product.info.header.inner" htmlTag="div" htmlClass="product-info-header-inner" before="-">
+                        <block class="Magento\Catalog\Block\Product\View" name="product.name" template="Magento_Catalog::product/view/product_name.phtml" />
+                    </container>
+            </container>
+            <block class="Magento\Catalog\Block\Product\View" name="product_sku" template="Magento_Catalog::product/view/product_sku.phtml" />
+        </referenceContainer>
+        <referenceBlock name="product.info.details">
+            <referenceBlock name="product.info.description">
+                <arguments>
+                    <argument name="title" translate="true" xsi:type="string">Product Information</argument>
+                </arguments>
+            </referenceBlock>
+            <block class="Magento\Catalog\Block\Product\View\Description" name="product.info.shortdescription" as="shortdescription" template="Magento_Catalog::product/view/attribute.phtml" group="detailed_info" after="product.info.description">
+                <arguments>
+                <argument name="at_call" xsi:type="string">getShortDescription</argument>
+                <argument name="at_code" xsi:type="string">short_description</argument>
+                <argument name="css_class" xsi:type="string">short_description</argument>
+                <argument name="at_label" xsi:type="string">none</argument>
+                <argument name="title" translate="true" xsi:type="string">Delivery Information</argument>
+                <argument name="sort_order" xsi:type="string">20</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Catalog\Block\Product\View"
+                   name="custom.description.tab"
+                   template="Magento_Catalog::product/view/custom_tab.phtml"
+                   group="detailed_info">
+                <arguments>
+                    <argument name="title" xsi:type="string">Key Benefits</argument>
+                    <argument name="attribute_code" xsi:type="string">key_benefits</argument>
+                    <argument name="sort_order" xsi:type="string">20</argument>
+                </arguments>
+            </block>
+
+            <block class="Magento\Catalog\Block\Product\View"
+                   name="custom.specifications.tab"
+                   template="Magento_Catalog::product/view/custom_tab.phtml"
+                   group="detailed_info">
+                <arguments>
+                    <argument name="title" xsi:type="string">Specifications</argument>
+                    <argument name="attribute_code" xsi:type="string">specifications</argument>
+                    <argument name="sort_order" xsi:type="string">20</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <block class="Magento\Framework\View\Element\Template" name="fast-delivery" template="Magento_Catalog::product/view/fast-delivey.phtml" />
+        <move element="product.info.main" destination="column.main.combine" />
+        <move element="product.info.media" destination="column.main.combine" before="-" />
+        <!-- <move element="category.wholesale.section" destination="column.main.combine" before="catalog.product.related" /> -->
+        <move element="catalog.product.related" destination="column.main.combine" after="-" />
+        <!-- <move element="product.info.social" destination="product.info.main" after="product.info"/> -->
+        <move element="product.info.details" destination="product.info.main" after="-"/>
+        <move element="brand_image" destination="product.info.main" before="-"/>
+        <move element="fast-delivery" destination="product.info.main" after="product.info.social" />
+        <move element="product.info.stock.sku" destination="product.info.main" before="product.info.price" />
+        <move element="product_sku" destination="product.info.main" after="product.info.header" />
+        <move element="product.info" destination="product.info.main" before="product.info.social" />
+        <move element="product.info.social" destination="product.info.addtocart" />
+    </body>
+</page>

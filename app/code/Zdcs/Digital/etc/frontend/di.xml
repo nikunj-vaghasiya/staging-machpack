@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="Magento\Theme\Block\Html\Topmenu" type="Zdcs\Digital\Block\Theme\Html\Topmenu" />
+	<type name="Magento\Checkout\CustomerData\AbstractItem">
+        <plugin name="add_attrubutes_cart" type="Zdcs\Digital\Plugin\CustomerData\DefaultItem" disabled="false" sortOrder="10"/>
+    </type>
+	<type name="Magento\Checkout\Model\DefaultConfigProvider">
+        <plugin name="add_attrubutes_checkout" type="Zdcs\Digital\Plugin\Checkout\ConfigProviderPlugin" />
+    </type>
+    <type name="Magento\Checkout\CustomerData\DefaultItem">
+        <plugin name="zdcs_digital_minicart_carton_qty"
+                type="Zdcs\Digital\Plugin\Checkout\CustomerData\AbstractItemPlugin"/>
+    </type>
+</config>

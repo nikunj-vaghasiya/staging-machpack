@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">   
+    <body>      
+		<referenceBlock name="breadcrumbs">
+			<action method="setTemplate" ifconfig="umseo_advancedbreadcrumbs/breadcrumbs/enabled">
+				<argument name="template" xsi:type="string">Magento_Theme::html/breadcrumbs.phtml</argument>
+			</action>
+		</referenceBlock>
+		<block class="Magento\Catalog\Block\Breadcrumbs" ifconfig="umseo_advancedbreadcrumbs/breadcrumbs/enabled" />		
+		<referenceContainer name="before.body.end">
+			<block class="Ulmod\AdvancedBreadcrumbs\Block\Product\Breadcrumbs" name="um.product.structured.data"
+				template="Ulmod_AdvancedBreadcrumbs::product/structured_data.phtml" />
+		</referenceContainer>		
+    </body>
+</page>

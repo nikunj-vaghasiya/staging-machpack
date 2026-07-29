@@ -1,0 +1,77 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * Product media data template
+ *
+ * @var $block \Magento\Catalog\Block\Product\View\Gallery
+ */
+?>
+
+<?php
+$images = $block->getGalleryImages()->getItems();
+$mainImage = current(array_filter($images, function ($img) use ($block) {
+    return $block->isMainImage($img);
+}));
+
+if (!empty($images) && empty($mainImage)) {
+    $mainImage = $block->getGalleryImages()->getFirstItem();
+}
+
+$helper = $block->getData('imageHelper');
+$mainImageData = $mainImage ?
+$mainImage->getData('medium_image_url') :
+$helper->getDefaultPlaceholderUrl('image');
+$Count = 0;
+$_product = $this->getProduct();
+$Count = $_product->getMediaGalleryImages()->getSize();
+?>
+<?php if ($_product->getOnSale()) { ?>
+    <div class="sale-label"><?= $block->escapeHtml(__('On Sale')) ?></div>
+<?php } ?>
+<?php
+    $final_price = $_product->getPriceInfo()
+        ->getPrice('final_price')->getAmount()->getBaseAmount();
+    $regular_price = $_product->getPriceInfo()
+        ->getPrice('regular_price')->getAmount()->getBaseAmount();
+    if ($final_price && $final_price < $regular_price) {
+        $saleLabel = (int)$regular_price ? round(100-($final_price/$regular_price)*100).'% Off' : ''; ?> 
+        <div class="off-label"><?= /* @noEscape */ $saleLabel;?></div>
+<?php } ?>
+<div class="gallery-placeholder _block-content-loading" data-gallery-role="gallery-placeholder">
+    <img
+        alt="main product photo"
+        class="gallery-placeholder__image"
+        src="<?= /* @noEscape */ $mainImageData ?>"
+    />
+</div>
+
+<script>
+require(['jquery'],function(){
+    jQuery(document).ready(function(){
+        <?php if(!$Count || $Count == 0){ ?> 
+            jQuery("body").addClass('no-image');
+        <?php } ?>
+        <?php if(!$Count || $Count <= 1){ ?> 
+            jQuery("body").addClass('nogallery');
+        <?php } ?>
+    });
+});
+</script>
+<script type="text/x-magento-init">
+    {
+        "[data-gallery-role=gallery-placeholder]": {
+            "mage/gallery/gallery": {
+                "mixins":["magnifier/magnify"],
+                "magnifierOpts": <?= /* @noEscape */ $block->getMagnifier() ?>,
+                "data": <?= /* @noEscape */ $block->getGalleryImagesJson() ?>,
+                "options": <?= /* @noEscape */ $block->getGalleryOptions()->getOptionsJson() ?>,
+                "fullscreen": <?= /* @noEscape */ $block->getGalleryOptions()->getFSOptionsJson() ?>,
+                 "breakpoints": <?= /* @noEscape */ $block->getBreakpoints() ?>
+            }
+        }
+    }
+</script>

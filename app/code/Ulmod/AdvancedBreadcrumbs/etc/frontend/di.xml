@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Helper\Data">
+        <plugin name="Ulmod_AdvancedBreadcrumbs::ModifyBreadcrumbs" type="Ulmod\AdvancedBreadcrumbs\Plugin\ModifyBreadcrumbs" sortOrder="1" disabled="false"/>
+    </type>
+    <type name="Magento\Catalog\Model\Product">
+        <plugin name="Ulmod_AdvancedBreadcrumbs::ExtendCategoryCollection" type="Ulmod\AdvancedBreadcrumbs\Plugin\ExtendCategoryCollection" sortOrder="1" disabled="false"/>
+    </type>
+</config>

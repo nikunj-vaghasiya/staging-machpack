@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Zdcs\Digital\Controller\Adminhtml\Category\Image\Upload">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">Magento\Catalog\CategoryImageUpload</argument>
+        </arguments>
+    </type>
+    <virtualType name="Magento\Catalog\CategoryImageUpload" type="Magento\Catalog\Model\ImageUploader">
+        <arguments>
+            <argument name="baseTmpPath" xsi:type="string">catalog/tmp/category</argument>
+            <argument name="basePath" xsi:type="string">catalog/category</argument>
+            <argument name="allowedExtensions" xsi:type="array">
+                <item name="jpg" xsi:type="string">jpg</item>
+                <item name="jpeg" xsi:type="string">jpeg</item>
+                <item name="gif" xsi:type="string">gif</item>
+                <item name="png" xsi:type="string">png</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <preference for="Magento\Catalog\Model\Category\DataProvider" type="Zdcs\Digital\Model\Category\DataProvider" />
+    <type name="Magento\GroupedProduct\Model\Product\Type\Grouped">
+        <plugin name="pluginToAddCustomAttr" type="Zdcs\Digital\Plugin\Model\Product\Type\Grouped"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Item\ToOrderItem">
+        <plugin name="pluginToSetBulkyItemInOrderItem" type="Zdcs\Digital\Plugin\Quote\Model\Quote\Item\ToOrderItemPlugin"/>
+    </type>
+    <preference for="Magento\OfflineShipping\Model\Carrier\Freeshipping" type="Zdcs\Digital\Model\Carrier\Freeshipping" />
+    <preference for="Magento\Review\Block\Product\Review" type="Zdcs\Digital\Block\Product\Review" />
+    <preference for="Magento\InventorySales\Model\IsProductSalableForRequestedQtyCondition\IsSalableWithReservationsCondition"
+        type="Zdcs\Digital\Model\QtyAddtocartMessage\IsProductSalableForRequestedQtyCondition\IsSalableWithReservationsCondition"/>
+    <preference for="Magento\Review\Block\Product\View\ListView" type="Zdcs\Digital\Plugin\Product\View\ListView" />
+    <!-- <preference for="Magento\Customer\Controller\Account\CreatePost" type="Zdcs\Digital\Controller\Customer\Account\CreatePost" /> -->
+</config>

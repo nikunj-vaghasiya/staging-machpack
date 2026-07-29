@@ -1,0 +1,33 @@
+<?php
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+?>
+<?php
+$productCrumbs = $block->getProductBreadcrumbPath();
+?>
+<?php if ($block->isSeoBreadcrumbsEnabled()): ?>
+    <?php if ($productCrumbs && is_array($productCrumbs)): ?>
+    <div class="um-breadcrumbs-product breadcrumbs">
+        <ul class="items">
+            <?php foreach ($productCrumbs as $crumbName => $crumbInfo): ?>
+                <li class="item <?= /* @noEscape */ $crumbName ?>">
+                <?php if ($crumbInfo['link']): ?>
+                    <a href="<?= /* @noEscape */ $crumbInfo['link'] ?>" 
+                        title="<?= $block->escapeHtml($crumbInfo['title']) ?>">
+                        <?= $block->escapeHtml($crumbInfo['label']) ?>                   
+                    </a>
+                <?php else: ?>
+                    <?= $block->escapeHtml($crumbInfo['label']) ?>
+                <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+    <?php endif; ?>
+<?php endif; ?>

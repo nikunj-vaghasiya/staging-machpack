@@ -1,0 +1,18 @@
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+<table name="digital_bookservice" resource="default" engine="innodb" comment="Digital Bookservice">
+    <column xsi:type="int" name="bookservice_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Bookservice Id"/>
+    <column xsi:type="varchar" name="name" comment="Name" nullable="false"/>
+    <column xsi:type="varchar" name="email" comment="Email" nullable="false"/>
+    <column xsi:type="varchar" name="phone" comment="Phone" nullable="false" />
+    <column xsi:type="varchar" name="message" comment="Message" nullable="false" />
+    <column xsi:type="varchar" name="stores" comment="Stores" nullable="false" />
+    <column xsi:type="varchar" name="enquiry_type" comment="Enquiry Type" nullable="false" />
+    <column xsi:type="varchar" name="company_name" comment="Company Name"/>
+    <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At (Current Server Time)"/>
+    <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At (Current Server Time"/>
+    <constraint xsi:type="primary" referenceId="PRIMARY">
+        <column name="bookservice_id"/>
+    </constraint>
+</table>
+</schema>

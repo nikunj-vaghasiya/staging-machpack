@@ -1,0 +1,136 @@
+<?php if ($block->isEnabled()): ?>
+    <?php $faqCategoryCollection = $block->getLoadedFaqCategoryCollection(); ?>
+    <?php $cntCollection =  count($faqCategoryCollection); ?>
+    <?php if ($faqCategoryCollection->getSize()): ?>
+<div class="faq-container">
+    <div class="faq-category">
+        <div class="sidebar-main">
+            <ul class="ul-tabs">
+                <?php foreach ($faqCategoryCollection as $faqCate): ?>
+                    <?php /*@codingStandardsIgnoreStart*/ ?>
+                    <?php $faqCollection = $block->getFaqCollectionByCategory($faqCate['category_id']); ?>
+                    <?php if (!count($faqCollection)): ?>
+                        <?php continue; ?>
+                    <?php endif; ?>
+                     <?php /*@codingStandardsIgnoreEnd*/ ?>
+                    <li class="child-tab">
+                        <a class="nav-link" href="#<?= /* @noEscape */ $faqCate['title']; ?>"
+                            data-anchor="target-id-<?= /* @noEscape */ $faqCate['category_id']; ?>">
+                        <?= /* @noEscape */ $faqCate['title']; ?></a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+        <div class="faq-contents">
+            <?php foreach ($faqCategoryCollection as $faqCate): ?>
+                <?php /*@codingStandardsIgnoreStart*/ ?>
+                <?php $faqCollection = $block->getFaqCollectionByCategory($faqCate['category_id']); ?>
+                <?php if (!count($faqCollection)): ?>
+                    <?php continue; ?>
+                <?php endif; ?>
+                <div class="scroll-sec">
+                    <h4 id="target-id-<?= /* @noEscape */ $faqCate['category_id']; ?>"><?= /* @noEscape */ $faqCate['title']; ?></h4>
+                    <div class="category-content">
+                        <div class="category-faqs">
+                            <?php foreach ($faqCollection as $_faq): ?>
+                                <div class="question">
+                                    <div data-role="trigger">
+                                        <span><?= /* @noEscape */ $_faq->getQuestion(); ?></span>
+                                    </div>
+                                </div>
+                                <div class="answer" data-role="content">
+                                    <?= /* @noEscape */ $block->getCmsFilterContent($_faq->getAnswer()); ?>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+<?php else: ?>
+    <div class="message info empty"><span><?= $block->escapeHtml(__('You have no FAQ.')); ?></span></div>
+<?php endif; ?>
+<?php endif; ?>
+<script>
+require([
+        'jquery'
+    ], function ($) {
+    jQuery(document).ready(function(){
+        jQuery('.faq-index-index .faq-category li.child-tab:first-child a').addClass('active');
+        jQuery('ul#ul-tabs li:first-child').find('div:nth-child(2)').show();
+        jQuery('.faq-container .category-faqs .question').each(function(){
+            jQuery(this).click(function(){
+                var closest_li  = jQuery(this).closest('.faq-contents');
+                closest_li.siblings('.category-content').find('.question').removeClass('active');
+                closest_li.siblings('.category-content').find('.answer').slideUp();
+                jQuery(this).next().siblings('.answer').slideUp();
+                jQuery(this).siblings('.question').removeClass('active');
+                jQuery(this).toggleClass('active');
+                jQuery(this).next().slideToggle(500);
+            });
+        });
+        listingSidebarScroll();
+        let headerHeight = (jQuery('.page-header').length) ? jQuery('.page-header').outerHeight() : 0;
+        jQuery('.faq-contents .scroll-sec > h4').each(function(i) {
+            if ($(this).position().top <= 100) {
+                $('.ul-tabs li.child-tab a.active').removeClass('active');
+                $('.ul-tabs li.child-tab a').eq(i).addClass('active');
+                jQuery(".ul-tabs").css({"position": "fixed" , "width": "264px", "top": headerHeight + 70});
+            }
+        });
+        jQuery(window).scroll(function() {
+            if(jQuery(window).width() > 768) {
+                var windscroll = jQuery(window).scrollTop();
+                var footerEle = jQuery('footer.page-footer');
+                var innerBannerHeight = (jQuery('.faq-index-index .inner-main-banner').length) ? jQuery('.faq-index-index .inner-main-banner').outerHeight() : 0;
+                var isFooter = false;
+
+                if (windscroll >= headerHeight) {
+                    jQuery('.faq-contents .scroll-sec > h4').each(function(i) {
+                        if ($(this).position().top <= windscroll + 100) {
+                            $('.ul-tabs li.child-tab a.active').removeClass('active');
+                            $('.ul-tabs li.child-tab a').eq(i).addClass('active');
+                        }
+                    });
+                } else {
+                    $('.ul-tabs li.child-tab a.active').removeClass('active');
+                    $('.ul-tabs li.child-tab a:first').addClass('active');
+                }
+                if(footerEle.length && windscroll + window.innerHeight >= footerEle.offset().top) {
+                    isFooter = true;
+                }
+                if(windscroll  > (headerHeight + innerBannerHeight) && !isFooter) {
+                    jQuery(".ul-tabs").css({"position": "fixed" , "width": "264px", "top": headerHeight + 70});
+                } else{
+                    jQuery(".ul-tabs").css({"position": "relative", "top": "0px"});
+                }
+            }
+        });
+    });
+    function listingSidebarScroll() {
+        var headerHeight = (jQuery('.page-header').length) ? jQuery('.page-header').outerHeight() : 0;
+
+        if (jQuery('.faq-index-index .faq-category li.child-tab a').length) {
+            jQuery('.faq-index-index .faq-category li.child-tab a').on('click', function(e) {
+                jQuery(this).parents('.ul-tabs').find('li > a').removeClass('active');
+                jQuery(this).toggleClass('active');
+                e.preventDefault();
+                var self = jQuery(this);
+                var elemId = self.data('anchor');
+                if (jQuery('#' + elemId).length) {
+                    jQuery('html, body').animate({
+                        scrollTop: (jQuery('#' + elemId).offset().top - headerHeight - 80)
+                    }, 800, function() {
+                        if (jQuery('body').hasClass("arrow-open")) {
+                            jQuery('body').removeClass("arrow-open");
+                        }
+                    });
+                }
+                return false;
+            });
+        }
+    }
+});
+</script>

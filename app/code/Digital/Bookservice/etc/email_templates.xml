@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="bookservice_view_email_template" label="Book Service Email" file="bookservice_form.html" type="html" module="Digital_Bookservice" area="frontend"/>
+     <template id="bookservice_view_admin_email" label="Book Service Email to Admin" file="bookservice_email_admin.html" type="html" module="Digital_Bookservice" area="frontend"/>
+</config>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::marketing">
+                    <resource id="Ulmod_AdvancedBreadcrumbs::umseo_advancedbreadcrumbs" title="SEO Advanced Breadcrumbs by Ulmod" sortOrder="370">
+                        <resource id="Ulmod_AdvancedBreadcrumbs::category" title="Breadcrumbs Priority for Category" sortOrder="10"/>
+                    </resource>
+                </resource>	
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Ulmod_AdvancedBreadcrumbs::config_advancedbreadcrumbs" title="SEO Advanced Breadcrumbs by Ulmod" />
+                        </resource>
+                    </resource>
+                </resource>					
+            </resource>
+        </resources>
+    </acl>
+</config>

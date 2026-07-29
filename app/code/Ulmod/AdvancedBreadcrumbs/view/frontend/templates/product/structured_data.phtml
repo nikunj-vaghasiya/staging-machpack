@@ -1,0 +1,41 @@
+<?php
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+?>
+<?php
+$productCrumbs = $block->getProductBreadcrumbPath();
+?>
+<?php if ($block->isSeoBreadcrumbsEnabled()): ?>
+<script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+        <?php $i = 0; foreach ($productCrumbs as $crumbName => $crumbInfo): $i++ ?>
+            <?php
+            if (!$crumbInfo['link'] && $i == count($productCrumbs)) {
+                $crumbInfo['link'] = $block->getUrl(
+                    '*/*/*',
+                    ['_current' => true, '_use_rewrite' => true, '_nosid' => true]
+                );
+            }
+            ?>
+            {
+                "@type": "ListItem",
+                "position": <?= $i; ?>,
+                "name": "<?= $block->escapeHtml($crumbInfo['label']) ?>"<?php
+                if ($crumbInfo['link']): ?>,
+                    "item": "<?= $crumbInfo['link']; ?>"
+                <?php endif; ?>
+            }<?= $i != count($productCrumbs) ? ',' : ''; ?>
+        <?php endforeach; ?>
+        ]
+    }
+</script>
+<?php endif; ?>

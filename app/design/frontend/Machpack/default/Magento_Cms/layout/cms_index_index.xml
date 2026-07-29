@@ -1,0 +1,39 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="../../../../../../../lib/internal/Magento/Framework/View/Layout/etc/page_configuration.xsd">
+<head>
+    <css src="css/homepage.css" />
+    <remove src="css/print.css"/>
+    <remove src="mage/calendar.css"/>
+    <remove src="Amasty_ShopbyBase::css/swiper.min.css"/>
+    <remove src="Amasty_Base::vendor/slick/amslick.min.css"/>
+    <remove src="Amasty_LibSwiperJs::vendor/swiper/swiper.min.css"/>
+</head>
+<body>
+    <referenceContainer name="cms.page.banner" remove="true" />
+	<move element="machpack-strapping-machines" destination="content" after="machpack-feature-product" />
+    <move element="services" destination="content" after="machpack-product-collection" />
+    <move element="homeboxes" destination="content" after="home-brand" />
+    <referenceContainer name="content">
+        <block class="Zdcs\Digital\Block\Category\BrowseCategory" name="home-browse-category" template="Zdcs_Digital::home-list/browse-category.phtml" before="-"/>
+        <container name="machpack-product-collection" htmlTag="section" htmlClass="machpack-popular-product">
+            <block class="Zdcs\Digital\Block\Product\Machpackproduct" name="popular-product" template="Zdcs_Digital::home-list/machpack-product.phtml" cacheable="false"/>
+        </container>
+        <container name="machpack-feature-product" htmlTag="section" htmlClass="machpack-feature-product">
+            <block class="Zdcs\Digital\Block\Product\Featureproduct" name="feature-product" template="Zdcs_Digital::home-list/feature-product.phtml" cacheable="false"/>
+        </container>
+        <block class="Magento\Cms\Block\Block" name="machpack-strapping-machines">
+            <arguments>
+                <argument name="block_id" xsi:type="string">machpack-nationwide-expertise</argument>
+            </arguments>
+        </block>
+        <block class="Magento\Cms\Block\Block" name="home-brand">
+            <arguments>
+                <argument name="block_id" xsi:type="string">home_brand</argument>
+            </arguments>
+        </block>
+        <container name="testimonials" htmlTag="section" after="-" htmlClass="testimonials">
+            <block class="Digital\Testimonials\Block\Testimonials" name="testimonials_index_index" template="Digital_Testimonials::testimonials.phtml"/>
+         </container>
+         <block class="Amasty\Quickview\Block\Config" name="amasty.quickview.config" after="-"/>
+    </referenceContainer>
+</body>
+</page>

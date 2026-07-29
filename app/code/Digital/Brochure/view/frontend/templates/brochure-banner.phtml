@@ -1,0 +1,6 @@
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<?php $mainImage = $this->helper('Digital\Brochure\Helper\Data')->getBrochureBanner(); ?>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+<?php if ($mainImage): ?>
+    <div class="category-image"><img src="<?= /* @noEscape */ $mainImage; ?>" alt="Brochure Image" /></div>
+<?php endif; ?>

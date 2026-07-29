@@ -1,0 +1,61 @@
+<?php if ($block->isEnabled()) { ?>
+    <?php $_testimonialsColl = $block->getHomeTestimonials(); ?>
+    <?php if ($_testimonialsColl->count()) { ?>
+        <div class="client-part">
+            <div class="container">
+                <div class="section-title-sec">
+                    <h2 class="title-center section-title"><?= $block->escapeHtml(__('What Our Client Says')) ?></h2>
+                </div>
+                <div class="testimonial-wrapper">
+                    <div class="digital-testimonials owl-carousel">
+                        <?php foreach ($_testimonialsColl as $testimonial) { ?>
+                            <?php if ($testimonial->getData('content')) { ?>
+                                <div class="testimonial_item">
+                                    <?php $icon = $block->getViewFileUrl('images/testimonial.png');
+                                    ?>
+                                    <span><img src="<?= /* @noEscape */$icon ?>" /><span>
+                                    <div class="client-part-text">
+                                        <?= /* @noEscape */ $testimonial->getData('content') ?>
+                                    </div>
+                                    <?php if ($testimonial->getData('submitter_name')) { ?>
+                                    <span class="submitter-name">
+                                        <h5><?= /* @noEscape */ $testimonial->getData('submitter_name') ?></h5>
+                                    </span>
+                                    <?php } ?>
+                                    <?php $rating =  $testimonial->getData('rating');
+                                        if ($rating > 5) {
+                                            $rating = 5;
+                                        }
+                                        $ratingtotal = $rating * 100;
+                                        $percentage = $ratingtotal / 5;
+                                     ?>
+                                    <div class="rating">
+                                        <div class="testimonial-rating-summary">  
+                                            <div class="testimonial-rating-result" title="<?= $percentage; ?>%">
+                                                <span style="width:<?= $percentage; ?>%;">
+                                                    <span style="width:<?= $percentage; ?>%;"> 
+                                                        <span style="width:<?= $percentage; ?>%;">
+                                                            <?php echo  $percentage; ?>
+                                                        </span>% of 
+                                                        <span style="width:<?= $percentage; ?>%;">100</span>
+                                                    </span>
+                                                </span>
+                                            </div> 
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php } ?>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
+            <div class="link">
+                <a class="action primary"
+                    href="<?= $block->escapeUrl($block->getBaseUrl().'testimonials'); ?>"
+                    title="<?= $block->escapeHtml(__('See All reviews')); ?>">
+                    <?= $block->escapeHtml(__('See All reviews')); ?>
+                </a>
+            </div>
+        </div>
+    <?php } ?>
+<?php } ?>

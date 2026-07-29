@@ -1,0 +1,45 @@
+<!--The 'step_code' value from the .js file should be used-->
+<!-- <li id="digi-billing-step" data-bind="fadeVisible: isVisible"> -->
+<li id="billing-step" data-bind="css: (isVisible() ? '_active' : (isProcessed() ? '_complete' : ''))">
+    <div class="step-title" data-role="title">
+        <span class="step-icon"></span>
+        <div class="step-heading">
+            <!-- ko i18n: 'Billing'--><!-- /ko -->
+            <a><span class="step-edit" data-bind="fadeVisible: isVisibleBillingAddress(), click: navigateTo()">Edit</span></a>
+        </div>
+        <div class="bill-address-content" data-bind="fadeVisible: isVisibleBillingAddress()">
+            <strong if="isVisibleBillingAddress() && custSelectedBillingAddress()">
+                <text args="_.values(custSelectedBillingAddress().street).join(', ')"></text>
+                <text args="custSelectedBillingAddress().city "></text>
+                <span text="custSelectedBillingAddress().region"></span>
+                <text args="custSelectedBillingAddress().postcode"></text>
+            </strong>
+        </div>
+    </div>
+    <div id="checkout-step-title" class="step-content" data-role="content" data-bind="fadeVisible: isVisible">
+        <form data-bind="submit: navigateToNextStep" novalidate="novalidate">
+            <!-- ko foreach: getRegion('afterMethods') -->
+            <!-- ko template: getTemplate() -->
+            <!-- /ko -->
+            <!-- /ko -->
+            <div class="actions-toolbar">
+                <div class="secondary">
+                    <a href="#shipping" class="action back primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" height="800px" width="800px" version="1.1" id="Layer_1" viewBox="0 0 330.002 330.002" xml:space="preserve">
+                        <path id="XMLID_19_" d="M229.966,0.847c-6.011-2.109-12.698-0.19-16.678,4.784L93.288,155.635  c-4.382,5.478-4.382,13.263,0.001,18.741l120,149.996c2.902,3.628,7.245,5.63,11.716,5.63c1.658,0,3.336-0.276,4.962-0.847  c6.012-2.108,10.035-7.784,10.035-14.154v-300C240.001,8.63,235.978,2.955,229.966,0.847z"/>
+                        </svg>
+                        <span data-bind="i18n: 'Return to Shipping'"></span>
+                    </a>
+                </div>
+                <div class="primary">
+                    <button data-role="opc-continue" type="submit" class="button action continue primary" data-bind="css: {disabled: !isContinueStepAllowed()}">
+                        <span>
+                            <!-- ko i18n: 'Continue to Payment'-->
+                            <!-- /ko -->
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</li>

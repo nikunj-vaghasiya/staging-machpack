@@ -1,0 +1,31 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/* @var $block \Magento\Sales\Block\Order\Creditmemo */
+?>
+<?php $_helper = $this->helper('Zdcs\Digital\Helper\Data'); ?>
+<?php $_order = $block->getOrder() ?>
+<?php $allItems = $_order->getAllItems(); $isBulky = false;?>
+<?php foreach($allItems as $item): ?>
+    <?php if($item->getBulkyItem()):?>
+        <?php $isBulky = true;?>            
+    <?php endif;?>
+<?php endforeach;?>
+<div class="order-details-items creditmemo">
+    <?= $block->getChildHtml('creditmemo_items') ?>
+    <div class="actions-toolbar">
+        <div class="secondary">
+            <a href="<?= $block->escapeUrl($block->getBackUrl()) ?>" class="action back">
+                <span><?= $block->escapeHtml($block->getBackTitle()) ?></span>
+            </a>
+        </div>
+    </div>
+</div>
+<?php if($isBulky):?>
+<div class="bulky-item-full-text">
+    <?php echo $_helper->getBulkyMessage();?>
+</div>
+<?php endif;?>

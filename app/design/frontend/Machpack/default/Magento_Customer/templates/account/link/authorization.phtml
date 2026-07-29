@@ -1,0 +1,22 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var \Magento\Customer\Block\Account\AuthorizationLink $block */
+
+$dataPostParam = '';
+if ($block->isLoggedIn()) {
+    $dataPostParam = sprintf(" data-post='%s'", $block->getPostParams());
+}
+$zdcsHelper = $this->helper(\Digital\Config\Helper\Data::class);
+?>
+<li class="authorization-link">
+    <a <?= /* @noEscape */ $block->getLinkAttributes() ?><?= /* @noEscape */ $dataPostParam ?> title="<?php echo __($block->escapeHtml($block->isLoggedIn() ? $block->getLabel() : 'Login / Register')) ?>">
+        <?= /* @noEscape */ $zdcsHelper->getSignInIcon();?>
+        <?php echo __($block->escapeHtml($block->isLoggedIn() ? $block->getLabel() : 'Login / Register')) ?>
+    </a>
+</li>

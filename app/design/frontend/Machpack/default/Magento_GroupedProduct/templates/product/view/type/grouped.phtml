@@ -1,0 +1,245 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * Grouped product data template
+ *
+ * @var $block \Magento\Catalog\Block\Product\View\BaseImage
+ * @var $block \Magento\GroupedProduct\Block\Product\View\Type\Grouped
+ */
+?>
+<?php $block->setPreconfiguredValue(); ?>
+<?php $_product = $block->getProduct();
+$pos = $block->getPositioned();
+?>
+<?php $priceHelper = $this->helper('Magento\Framework\Pricing\Helper\Data');
+$digitalHelper = $this->helper('Digital\Config\Helper\Data');
+$zdcsHelper = $this->helper('Zdcs\Digital\Helper\Data');
+$_associatedProducts = $block->getAssociatedProducts();
+$first_value = reset($_associatedProducts);
+$firstUnitValue = '';
+
+if ($first_value && is_object($first_value)) {
+    $firstUnitValue = $first_value->getUnitValue();
+}
+$header = array();
+$newArray = array();
+$tableData = array();
+foreach ($_associatedProducts as $_item) {
+    $tierPrice = $_item->getTierPrice();
+    foreach($tierPrice as $tprice) {
+        $finalQty = round($tprice['price_qty'], 0);
+        $price = $tprice['price'];
+        $tableData[$_item->getId()][$finalQty . '+'] = $price;
+    }
+}
+if(count($tableData)) {
+    $maxHeader = [];
+    foreach($tableData as $value) {
+        if(count(array_keys($value)) > count($maxHeader)) {
+            $maxHeader = array_merge($maxHeader, array_keys($value));
+            $maxHeader = array_unique($maxHeader);
+        }
+    }
+    if(count($maxHeader)) {
+        $header = $maxHeader;
+    }
+    if(count($header)) {
+        $newArray = [];
+        foreach($tableData as $key => $value) {
+            $newArray[$key] = array_merge(array_map(function($value) {
+               return $value != "" ? '' : $value;
+            }, array_flip($header)),$value);
+        }
+    }
+}
+?>
+<?php $_hasAssociatedProducts = count($_associatedProducts) > 0; ?>
+
+<div class="table-wrapper grouped">
+    <table class="table data grouped"
+           id="super-product-table"
+           data-mage-init='{ "Magento_GroupedProduct/js/product-ids-resolver": {} }'>
+        <caption class="table-caption"><?= $block->escapeHtml(__('Grouped product items')) ?></caption>
+        <thead>
+        <tr>
+            <th class="col code" scope="col"><?= $block->escapeHtml(__('Code')) ?></th>
+            <th class="col item" scope="col"><?= $block->escapeHtml(__('Description')) ?></th>
+            <th class="col wishlist" scope="col"><?= $block->escapeHtml(__('Wishlist')) ?></th>
+            <?php if($first_value && !empty($first_value->getUnitValue())) { ?>
+                <th class="col unit" scope="col"><?= $block->escapeHtml(__('Unit')) ?></th>
+            <?php } ?>
+            <?php /*if($first_value && !empty($first_value->getCartonQty())) { ?>
+                <th class="col qty/ctn" scope="col"><?= $block->escapeHtml(__('Qty/Ctn')) ?></th>
+            <?php } */?>
+            <th class="col price" scope="col"><?= $block->escapeHtml(__('Price')) ?></th>
+            <?php
+                $unique = usort($header,function($a,$b){
+                $i = str_replace('+', '', $a);
+                $j = str_replace('+', '', $b);
+
+            return ($i==$j) ? 0 : (($i<$j)?-1:1);
+            });
+             $new = array_unique($header);
+
+            foreach($new as $u) {
+                if($first_value->getUnitValue() == "Roll") { ?>
+                    <th class="col tier_<?= $u; ?>" scope="col"><?= $block->escapeHtml(__($u.' CTNS Price/Roll')) ?></th>
+                <?php } }
+                if($first_value->getUnitValue() == "Each") { ?>
+                    <th class="col price" scope="col"><?= $block->escapeHtml(__('Price/Unit')) ?></th>
+                <?php } ?>
+            <?php if ($_product->isSaleable()) : ?>
+                <th class="col qty" scope="col"><?= $block->escapeHtml(__('Order Qty')) ?></th>
+            <?php endif; ?>
+        </tr>
+        </thead>
+
+        <?php if ($_hasAssociatedProducts) : ?>
+        <tbody>
+            <?php foreach ($_associatedProducts as $_item) : ?>
+            <tr>
+                <td data-th="<?= $block->escapeHtmlAttr(__('Code')) ?>" class="col code">
+                    <strong class="product-item-code"><?= $block->escapeHtml($_item->getSKU()) ?></strong>
+                </td>
+                <td data-th="<?= $block->escapeHtmlAttr(__('Description')) ?>" class="col item">
+                    <strong class="product-item-name"><?= $block->escapeHtml($_item->getName()) ?></strong>
+                </td>
+                <td data-th="<?= $block->escapeHtmlAttr(__('Wishlist')) ?>" class="col wishlist">
+                     <div class="actions-secondary" data-role="add-to-links">
+                        <?php if ($this->helper(Magento\Wishlist\Helper\Data::class)->isAllow()) :?>
+                        <?php $isWishlist = $zdcsHelper->getAddedInWishlistClass($_item); ?>
+                            <a href="javascript:void(0)"
+                            <?php if(!$isWishlist) { ?>
+                               data-post='<?= /* @noEscape */ $block->getAddToWishlistParams($_item) ?>'
+                           <?php } ?>
+                               class="action towishlist<?= $isWishlist ?? ''?>"
+                               data-action="add-to-wishlist"
+                               title="<?= $block->escapeHtmlAttr(__('Add to Wish List')) ?>">
+                                <span><?= $block->escapeHtml(__('Add to Wish List')) ?></span>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </td>
+                <?php if ($_item->getUnitValue()) { ?>
+                    <td data-th="<?= $block->escapeHtmlAttr(__('Unit')) ?>" class="col unit">
+                         <strong class="product-item-unit"><?= $block->escapeHtml($_item->getUnitValue()) ?></strong>
+                    </td>
+                <?php } ?>
+                <?php if($first_value->getUnitValue() == "Each") { ?>
+                    <td data-th="<?= $block->escapeHtmlAttr(__('Price/Unit')) ?>" class="col price">
+                        <?php if ($block->getCanShowProductPrice($_product)) : ?>
+                            <?php if ($block->getCanShowProductPrice($_item)) : ?>
+                                <?= /* @noEscape */ $block->getProductPrice($_item) ?>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </td>
+                <?php } elseif ($first_value->getUnitValue() == "Roll" && !empty($_item->getCartonQty())) { ?>
+                    <td data-th="<?= $block->escapeHtmlAttr(__('Qty/Ctn')) ?>" class="col qty/ctn">
+                        <strong class="product-item-qty-ctn"><?= $block->escapeHtml($_item->getCartonQty()) ?></strong>
+                    </td>
+                <?php /*} elseif (!empty($_item->getCartonQty())) { ?>
+                    <td data-th="<?= $block->escapeHtmlAttr(__('Qty/Ctn')) ?>" class="col qty/ctn">
+                        <strong class="product-item-qty-ctn"><?= $block->escapeHtml($_item->getCartonQty()) ?></strong>
+                    </td>
+                <?php } else { ?>
+                    <td data-th="<?= $block->escapeHtmlAttr(__('Qty/Ctn')) ?>" class="col qty/ctn">
+                        <strong class="product-item-qty-ctn">-</strong>
+                    </td>
+                <?php */ } ?>
+                <td data-th="<?= $block->escapeHtml(__('Price')) ?>">
+                    <?php $productPrice = $priceHelper->currency($_item->getPrice(), true, false); ?>
+                   <strong class="product-item-price"><?= /* @noEscape */ $productPrice;  ?></strong>
+                </td>
+                <?php if($first_value->getUnitValue() == "Roll") { ?>
+                    <?php if(count($newArray) && isset($newArray[$_item->getId()])): ?>
+                        <?php foreach($newArray[$_item->getId()] as $h => $val): ?>
+                            <?php $formattedPrice = $priceHelper->currency($val, true, false); ?>
+                            <?php if($val != 0) { ?>
+                                <td data-th="<?= $block->escapeHtmlAttr(__($h.' CTNS Price/Roll')) ?>" class="col tier_<?= str_replace('+','', $h); ?>">
+                                   <strong class="product-item-name"><?= $block->escapeHtml($formattedPrice) ?></strong>
+                                </td>
+                            <?php } else { ?>
+                                <td>-</td>
+                            <?php } ?>
+                        <?php endforeach; ?>
+                        <?php else :
+                             $blankCount = count($header);
+                            ?>
+                            <td colspan=<?= $blankCount; ?>>-</td>
+                    <?php endif; ?>
+                <?php } ?>
+                <?php if ($_product->isSaleable()) : ?>
+                <td data-th="<?= $block->escapeHtmlAttr(__('Order Qty')) ?>" class="col qty">
+                    <?php if ($_item->isSaleable()) : ?>
+                    <div class="control qty qty-updown qty-wrapper">
+                        <input type="number"
+                               name="super_group[<?= $block->escapeHtmlAttr($_item->getId()) ?>]"
+                               data-selector="super_group[<?= $block->escapeHtmlAttr($_item->getId()) ?>]"
+                               value="0" <?php /* echo $block->escapeHtmlAttr($_item->getQty() * 1) */?>
+                               title="<?= $block->escapeHtmlAttr(__('Qty')) ?>"
+                               class="input-text qty"
+                               data-carton-qty="<?= $_item->getCartonQty(); ?>"
+                               data-validate="{'validate-grouped-qty':'#super-product-table'}"
+                               data-errors-message-box="#validation-message-box"/>
+                                <a class="decrement_qty" onclick="qtyUpAndDown(this, '-')" href="javascript:void(0)">
+                                        <?php echo $digitalHelper->getDecrementSvgIcon(); ?>
+                                </a>
+                                <a class="increment_qty" onclick="qtyUpAndDown(this, '+')" href="javascript:void(0)">
+                                        <?php echo $digitalHelper->getIncrementSvgIcon(); ?>
+                                </a>
+                    </div>
+                <?php else : ?>
+                    <div class="stock unavailable" title="<?= $block->escapeHtmlAttr(__('Availability')) ?>">
+                        <span><?= $block->escapeHtml(__('Out of stock')) ?></span>
+                    </div>
+                <?php endif; ?>
+                </td>
+                <?php endif; ?>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+        <?php else : ?>
+        <tbody>
+            <tr>
+                <td class="unavailable"
+                    colspan="<?php if ($_product->isSaleable()) : ?>4<?php else : ?>3<?php endif; ?>">
+                    <?= $block->escapeHtml(__('No options of this product are available.')) ?>
+                </td>
+            </tr>
+        </tbody>
+        <?php endif; ?>
+    </table>
+    <div class="scroll-right"></div>
+</div>
+<div id="validation-message-box"></div>
+
+<script>
+require(['jquery'], function ($) {
+    window.qtyUpAndDown = function (element, action) {
+        var $input = $(element).parent().find('input.qty');
+        var currentValue = parseFloat($input.val()) || 0;
+        var cartonQty = parseFloat($input.data('carton-qty')) || 1;
+        var newValue;
+
+        if (action === '+') {
+            newValue = currentValue + cartonQty;
+        } else if (action === '-') {
+            newValue = currentValue - cartonQty;
+
+            if (newValue < 0) {
+                newValue = 0;
+            }
+        }
+
+        $input.val(newValue).attr('value', newValue);
+
+        if ($(element).parent().next('.update-cart-item').length) {
+            $(element).parent().next('.update-cart-item').show();
+        }
+    };
+});
+</script>

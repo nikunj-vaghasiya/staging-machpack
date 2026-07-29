@@ -1,0 +1,10 @@
+<?php $_product = $block->getProduct(); ?>
+<?php $device = $this->helper(\Digital\Homebanner\Helper\Data::class)->checkDevice(); ?>
+<?php if($device == 0 || $device == 2){ ?>
+	<div class="page-title-wrapper product">
+		<h1 class="page-title"><?php echo $_product->getName();?></h1>
+	</div>
+	<div class="sku">
+		<strong class="type">Product Code: </strong><p><?php echo $_product->getSku();?></p>
+	</div>
+<?php }	?>

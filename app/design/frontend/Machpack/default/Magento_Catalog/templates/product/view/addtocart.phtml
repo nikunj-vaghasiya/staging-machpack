@@ -1,0 +1,80 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var $block \Magento\Catalog\Block\Product\View */
+?>
+<?php $_product = $block->getProduct(); ?>
+<?php $buttonTitle = __('Shop Now'); ?>
+<?php $helper = $this->helper(\Digital\Config\Helper\Data::class); ?>
+<?php if ($_product->isSaleable()) :?>
+<div class="box-tocart">
+    <div class="fieldset">
+        <?php if ($block->shouldRenderQuantity()) :?>
+        <div class="field qty">
+            <label class="label" for="qty"><span><?= $block->escapeHtml(__('Quantity')) ?></span></label>
+            <div class="control qty-updown">
+                <input type="number"
+                       name="qty"
+                       id="qty"
+                       min="0"
+                       value="<?= $block->getProductDefaultQty() * 1 ?>"
+                       title="<?= $block->escapeHtmlAttr(__('Qty')) ?>"
+                       class="input-text qty"
+                       data-validate="<?= $block->escapeHtml(json_encode($block->getQuantityValidators())) ?>"
+                       />
+                       <a class="decrement_qty" onclick="javascript:qtyUpAndDown(jQuery(this), '-');" href="javascript:void(0)">
+                          <?php echo $helper->getDecrementSvgIcon(); ?>
+                       </a>
+                       <a class="increment_qty" onclick="javascript:qtyUpAndDown(jQuery(this), '+');" href="javascript:void(0)">
+                        <?php echo $helper->getIncrementSvgIcon(); ?>
+                       </a>
+            </div>
+        </div>
+        <?php endif; ?>
+        <?= $block->getChildHtml('', true) ?>
+        <div class="actions">
+            <button type="submit"
+                    title="<?= $block->escapeHtmlAttr($buttonTitle) ?>"
+                    class="action primary tocart"
+                    id="product-addtocart-button" disabled>
+                    <?php echo $this->helper(\Digital\Config\Helper\Data::class)->getCartIcon();?>
+                <span><?= $block->escapeHtml($buttonTitle) ?></span>
+            </button>
+            <a href="<?= $block->escapeUrl($_product->getProductUrl()) ?>" class="product-viewmore-button"
+                id="product-viewmore-button" style="display:none;"><span><?= $block->escapeHtmlAttr(__('View Detail')) ?></span></a>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+<script type="text/x-magento-init">
+    {
+        "#product_addtocart_form": {
+            "Magento_Catalog/js/validate-product": {}
+        }
+    }
+</script>
+<script type="text/javascript">
+    function qtyUpAndDown(element, action, configar) {
+        var currentValue = jQuery(element).parent().find("input.qty").val();
+        var newValue = 1;
+        if (action == '+') {
+            newValue = parseFloat(currentValue) + 1;
+        }
+        if (action == '-') {
+            if (currentValue > 1) {
+                newValue = parseFloat(currentValue) - 1;
+            } else {
+                newValue = 0;
+            }
+        }
+        jQuery(element).parent().find("input.qty").val(newValue);
+        jQuery(element).parent().find("input.qty").attr('value', newValue);
+
+        if (jQuery(element).parent().next(".update-cart-item").length) {
+            jQuery(element).parent().next(".update-cart-item").show();
+        }
+    }
+</script>

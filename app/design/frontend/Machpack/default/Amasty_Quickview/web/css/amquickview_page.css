@@ -1,0 +1,46 @@
+/*styles for quick view popup*/
+body { margin-top: 0 !important; }
+body .page-main { padding: 30px; }
+.amasty-quickview-ajax-view {
+    padding-top: 20px;
+    padding-right: 0 !important;
+}
+
+/* magento styles override */
+.columns .column.main {
+    padding-bottom: 0 !important;
+}
+
+.products,
+.page-main .block {
+    margin-bottom: 0 !important;
+}
+
+.am-body-tooltips {
+    padding-right: 0 !important;
+}
+
+.page-wrapper {
+    padding: 0 !important;
+}
+
+/* end magento styles override */
+
+.amasty-tips-navigation,
+#amasty-tips,
+.amasty-header,
+.zopim,
+.amasty-admin-mode {
+    display: none !important;
+}
+
+.product-add-form {
+    float: right;
+}
+
+.no-touch .fotorama__stage:after {
+    display: none !important;
+}
+.fotorama .fotorama__stage {
+    pointer-events: none;
+}

@@ -1,0 +1,17 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+$configHelper = $this->helper(\Digital\Config\Helper\Data::class);
+?>
+<div class="footer-bottom">
+    <div class="payment-icon">
+        <img src="<?= /* @noEscape */ $configHelper->getFooterPaymentLogo()?>">
+    </div>
+    <div class="copyright-right">
+        <small class="copyright">
+            <span><?= $block->escapeHtml(__('&copy; %1 ', date('Y'))) ?><?= $block->escapeHtml($block->getCopyright()) ?></span>
+        </small>
+    </div>
+</div>

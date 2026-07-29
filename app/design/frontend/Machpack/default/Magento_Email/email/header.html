@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="telephone=no" name="format-detection">
+    <style type="text/css">
+        {{var template_styles|raw}}
+    </style>
+</head>
+<body>
+{{inlinecss file="css/email-inline.css"}}
+<!-- Begin wrapper table -->
+<table class="wrapper" width="660px" style="margin: 0 auto;">
+    <tr>
+        <td class="wrapper-inner" align="center">
+            <table class="main" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" style="border: 2px solid #000000 !important;">
+                <tr>
+                    <td colspan="2">
+                        <table colspan="2" border="0" cellpadding="0" cellspacing="0" class="main-subinner" width="100%">
+                            <tr colspan="2" cellpadding="0" cellspacing="0">                    
+                                <td cellpadding="0" cellspacing="0" class="header" style="border-bottom: 2px solid #000000 !important; background-color:#fff !important;background-image: none !important;">
+                                    <a class="logo" href="{{store url=""}}" style="display:block; text-align:center;">
+                                        <img
+                                            {{if logo_width}}
+                                                width="{{var logo_width}}"
+                                            {{/if}}
+                                            {{if logo_height}}
+                                                height="{{var logo_height}}"
+                                            {{/if}}
+
+                                            src="{{var logo_url}}"
+                                            alt="{{var logo_alt}}"
+                                            border="0"
+                                        />
+                                    </a>
+                                </td>
+                                <td cellpadding="0" cellspacing="0" valign="middle" class="header-right-bg" style="background-color: #231f20 !important; vertical-align:middle;border-bottom: 2px solid #000000; background-color:#000000 !important;  text-align: right; !important; padding-right:20px;">
+                                    <div class="header-right" style="float:right;">
+                                        <p class="abn">
+                                             <span style="display:inline; color:#fff; font-weight:bold;">ABN:</span> <span style="display:inline; color:#fff; font-weight:normal;">19 604 217 736</span>
+                                        </p>                          
+                                        {{depend store_phone}}
+                                            <p class="phone">
+                                                <span style="display:inline; color:#fff; font-weight:bold;">Phone:</span> {{trans '<a href="tel:%store_phone" style="color:#fff !important;">%store_phone</a>' store_phone=$store_phone |raw}}
+                                            </p>
+                                        {{/depend}}
+                                        {{depend store_email}}  
+                                            <p class="email">
+                                                <span style="display:inline; color:#fff; font-weight:bold;">Email:</span> {{trans '<a href="mailto:%store_email" style="color:#fff !important;">%store_email</a>' store_email=$store_email |raw}}    
+                                            </p>                            
+                                        {{/depend}}
+                                    </div>  
+                                </td>
+                            </tr>
+                        </table>
+                    </td>          
+                </tr>
+                <tr>
+                    <td class="main-content" style="padding:15px" colspan="2">
+                    <!-- Begin Content -->

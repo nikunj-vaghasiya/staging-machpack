@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Success Page</title>
+        <remove src="css/print.css"/>
+        <remove src="mage/calendar.css"/>
+        <remove src="Amasty_Quickview::js/fancybox/jquery.fancybox.min.css"/>
+        <remove src="Amasty_Base::vendor/slick/amslick.min.css"/>
+        <remove src="Amasty_LibSwiperJs::vendor/swiper/swiper.min.css"/>
+    </head>
+    <body>
+        <!-- <referenceBlock name="checkout.registration" remove="true"/> -->
+        <referenceBlock name="page.main.title" remove="true"/>
+        <referenceContainer name="content">
+            <container name="order.success.registration.info" htmlTag="div" label="Order Success And Registration Info" htmlClass="order-success-registration-info"/>
+        </referenceContainer>
+        <move element="checkout.success" destination="order.success.registration.info" />
+        <move element="checkout.registration" destination="order.success.registration.info" after="checkout.success" />
+    </body>
+</page>

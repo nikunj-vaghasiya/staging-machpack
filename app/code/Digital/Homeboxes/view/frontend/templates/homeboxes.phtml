@@ -1,0 +1,125 @@
+<?php
+$img = '';
+/* @codingStandardsIgnoreStart */
+$_helper = $this->helper('Digital\Homeboxes\Helper\Data'); /* @codingStandardsIgnoreEnd */ ?>
+<?php if ($_helper->isEnabled()) {
+    $v = 1; ?>
+    <?php $_homeboxes = $block->getCollection(); ?>
+    <?php $checkDevice = $_helper->checkDevice(); ?>
+
+    <?php $defaultLazyImage = $block->getViewFileUrl('images/loader-1.svg'); ?>
+    <?php if ($_homeboxes->getSize()) { ?>
+<div class="container">
+    <div id="home-box-service" class="multipurpose box <?php /*if ($checkDevice != 0) { echo 'owl-carousel'; } */ ?>">
+        <?php
+            $timedelay = 0.2;
+        $i=1 ; foreach ($_homeboxes as $homeboxesItem) {
+            $mediapath = $block->getMediaUrl();
+            $destination_path = $mediapath."homeboxes";
+            if ($homeboxesItem->getUsage() == 0) { ?>
+                <?php $link = $homeboxesItem->getLink(); ?>
+                <?php $categotyDesktopImage = $block->getImage($destination_path.'/'.$homeboxesItem->getImage());
+                /* @codingStandardsIgnoreStart */
+                   $isDesktopImage = @GetImageSize($categotyDesktopImage); /* @codingStandardsIgnoreEnd */ ?>
+                    <?php if ($isDesktopImage) { ?>
+                        <?php $img = $categotyDesktopImage; ?>
+                    <?php } ?>
+                    <?php if ($img && $img != '') { ?>
+                        <div class="home-box wow fadeInLeft <?= /* @noEscape */ $_helper->uniqueClassName($i);?>
+                        <?= /* @noEscape */ ($i == 3 || $i == 4) ? 'large' : '';?>"
+                        data-wow-delay="<?= /* @noEscape */ $timedelay.'s'; ?>">
+                            <?php if ($link) { ?>
+                                <a href="<?= /* @noEscape */ $homeboxesItem->getLink(); ?>"
+                                    title="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>">
+                            <?php } ?>
+                            <?php $class = 'lazy' ?>
+                            <img class="<?= /* @noEscape */ $class ?>"
+                            data-src="<?= /* @noEscape */ $img ?>" src="<?= /* @noEscape */$img ?>"
+                            title="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>"
+                            alt="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>" />
+                            <?php if ($link) { ?></a><?php } ?>
+                        </div>
+                    <?php } ?>
+                    <?php $timedelay+=0.2; ?>
+            <?php } elseif ($homeboxesItem->getUsage() == 1) {
+                if (strpos($homeboxesItem->getVideoUrl(), 'embed')!== false) {
+                            $videoUrl = $homeboxesItem->getVideoUrl();
+                } else {
+                    $videoUrlArr = explode('?v=', $homeboxesItem->getVideoUrl());
+                    $videoUrl = 'https://www.youtube.com/embed/'.$videoUrlArr[1];
+                } ?>
+                        <div class ="video-main-section">
+                            <a href="javascript:void(0);" id="home_about_video_link"
+                            class="video-icon"
+                            onclick="openVideoBoxPopup(
+                            '<?= /* @noEscape */ $videoUrl.'?rel=0&amp;showinfo=0&autoplay=1'; ?>')">
+                            <div class="content-watch-video">
+                            <img class="video-preview-image"
+                            data-src="<?= /* @noEscape */ $block->getImage($destination_path.'/'.$homeboxesItem
+                            ->getPreviewImage()); ?>"
+                            src="<?= /* @noEscape */ $block->getImage($destination_path.'/'.$homeboxesItem
+                            ->getPreviewImage()); ?>"
+                            title="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>"
+                            alt="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>" />
+                            <span class="v-btn"></span>
+                            </div>
+                            </a>
+                        </div>
+            <?php } elseif ($homeboxesItem->getUsage() == 2) {
+                    $vimeoUrl = $homeboxesItem->getVimeoUrl(); ?>
+                        <div class ="vimeo-main-section">
+                            <a href="javascript:void(0);" id="home_about_vimeo_link"
+                            class="video-icon"
+                            onclick="openVimeoBoxPopup(
+                            '<?= /* @noEscape */ $vimeoUrl.'?rel=0&amp;showinfo=0&autoplay=1'; ?>')">
+                            <div class="content-watch-video">
+                            <img class="vimeo-preview-image"
+                            data-src="<?= /* @noEscape */ $block->getImage($destination_path.'/'.$homeboxesItem
+                            ->getPreviewImage()); ?>"
+                            src="<?= /* @noEscape */ $block->getImage($destination_path.'/'.$homeboxesItem
+                            ->getPreviewImage()); ?>"
+                            title="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>"
+                            alt="<?= /* @noEscape */ $homeboxesItem->getHomeboxesTitle(); ?>" />
+                            <span class="v-btn"></span>
+                            </div>
+                            </a>
+                        </div>
+                <?php } ?>
+                         <?php $i++;
+                            $v++; } ?>
+        <?php } ?>
+    </div>
+</div>
+<script>
+    require(['jquery'], function($) {
+            $(document).on("click", ".popup" , function(e) {
+            var video = $(".video-wrapper iframe").attr("src");
+            $("#media-popup").remove();
+            $("#media-popup").removeClass("show-popup");
+        });
+    });
+        function openVideoBoxPopup(videoUrl){
+            jQuery("#media-popup").remove();
+                        jQuery("#media-popup").removeClass("show-popup");
+                jQuery('<div id="media-popup" class="popup"><div class="video-outer-box"><div class="video-wrapper"><iframe src="'+videoUrl+'" frameborder="0" allowfullscreen="" id="myFrame" allow="autoplay;"></iframe></div></div></div>')
+                    .appendTo('.homeboxes-section .container');
+                jQuery("#media-popup").addClass("show-popup");
+        }
+</script>
+<script>
+    require(['jquery'], function($) {
+            $(document).on("click", ".popup" , function(e) {
+            var video = $(".video-wrapper iframe").attr("src");
+            $("#media-popup").remove();
+            $("#media-popup").removeClass("show-popup");
+        });
+    });
+        function openVimeoBoxPopup(vimeoUrl){
+            jQuery("#media-popup").remove();
+            jQuery("#media-popup").removeClass("show-popup");
+            jQuery('<div id="media-popup" class="popup"><div class="video-outer-box"><div class="video-wrapper"><iframe src="https://player.vimeo.com/video/'+vimeoUrl+'?&byline=0" frameborder="0" allowfullscreen="" id="myFrame" allow="autoplay;"></iframe></div></div></div>')
+                    .appendTo('.homeboxes-section .container');
+            jQuery("#media-popup").addClass("show-popup");
+        }
+</script>
+<?php } ?>

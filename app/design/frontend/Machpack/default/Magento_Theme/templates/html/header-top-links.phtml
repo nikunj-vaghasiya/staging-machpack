@@ -1,0 +1,14 @@
+<?php
+/* @codingStandardsIgnoreStart */
+$configHelper = $this->helper('\Digital\Config\Helper\Data');
+/* @codingStandardsIgnoreEnd */
+?>
+<?php $storeInfo = $configHelper->getStoreInformation(); ?>
+<li class="header-phone">
+    <?php if ($tollfree = $configHelper->getStorePhoneNumber()): ?>
+        <a href="tel:0403310980" title="<?= /* @noEscape */ $tollfree; ?>">
+            <?= /* @noEscape */ $configHelper->getContactIcon(); ?>
+            <?= /* @noEscape */ $tollfree; ?>
+        </a>
+    <?php endif; ?>
+</li>

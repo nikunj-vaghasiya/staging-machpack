@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+* Copyright © 2015 Magento. All rights reserved.
+* See COPYING.txt for license details.
+*/
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../Config/etc/system_file.xsd">
+<system>
+	 <!-- Add new Tab -->
+	<tab id="digital" translate="label" sortOrder="10" class="digital-tab">
+        <label>23 Digital Settings</label>
+    </tab>
+	<section id="faq_section" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+		<label>FAQ</label>
+		<tab>digital</tab>
+		<!-- resource tag name which we have to defined in the acl.xml -->
+		<resource>Digital_Faq::config_faq</resource>
+		<group id="general_group" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+			<label>Configuration</label>
+			<field id="frontend_enable" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+				<label>Enabled</label>
+				<source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+			</field>
+			<field id="main_banner" translate="label" type="image" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>FAQs Page Banner</label>
+                        <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                        <upload_dir config="system/filesystem/media" scope_info="1">wysiwyg/faq</upload_dir>
+                        <base_url type="media" scope_info="1">wysiwyg/faq</base_url>
+                        <comment>Image Dimension: W1920px * H250px</comment>
+            </field>
+		</group>		 
+	</section>
+</system>
+</config>

@@ -1,0 +1,48 @@
+<?php if ($block->isEnabledModule()):?>
+    <?php /* @codingStandardsIgnoreStart */ $checkdevice = $this->helper('Digital\Homebanner\Helper\Data')->checkDevice(); ?>
+    <?php $defaultLazyImage = $this->helper('Zdcs\Digital\Helper\Data')->getDefaultLazyImage();?>
+    <?php $isDevice = ($checkdevice == 1); ?>
+    <?php $_service = $block->getCollection();?>
+    <?php if ($_service->getSize()): ?>
+        <?php /*<div class="aboutus-main">*/ ?>
+            <div class="container">
+                <h2 class="title-center section-title">
+                    <?= $block->escapeHtml(__("Explore Machpack's Unrivaled Benefits")) ?>
+                </h2>
+                <p>Unlock superior packaging solutions with Machpack's unparalleled</p>
+                <p>expertise and innovative products.</p>
+                <div class="choose-content-box cf iconaboutus <?php if ($checkdevice == 1) { echo 'owl-carousel'; } ?> ">
+                    <?php foreach ($_service as $service): ?>
+                        <div class="choose-box aboutbox">
+                            <?php if ($service->getLink()) { ?>
+                            <a href="<?= /* @noEscape */ $service->getLink() ? $service->getLink() : "javascript::void(0)"?>" title="<?= /* @noEscape */ $service->getName();?>">
+                            <?php } ?>
+                                    <?php $class = ($isDevice) ? 'owl-lazy' : 'lazy' ?>
+                                    <?php if ($service->getImage()): ?>
+                                        <span class="icon"><img class=""
+                                            src="<?= /* @noEscape */ $this->getImageUrl($service->getImage())?>"
+                                            title="<?= /* @noEscape */ $service->getName();?>"
+                                            alt="<?= /* @noEscape */ $service->getName();?>" />
+                                        </span>
+                                    <?php endif;?>
+                                    <h2><?= /* @noEscape */ $service->getName();?></h2>
+                            <?php if ($service->getLink()) { ?>
+                            </a>
+                            <?php } ?>
+                            <?= /* @noEscape */ $service->getShortDescription();?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php if ($checkdevice == 1) {?>
+                <script type="text/javascript">
+                    require(['jquery','digital/homebanner',], function($) {
+                    jQuery(document).ready(function() {
+                    jQuery(".machpack-services .choose-content-box").owlCarousel({nav:!1,dots:!0,lazyLoad:!0,lazyLoadEager:!0,responsiveClass:!0,responsive:{0:{items:1},360:{items:1},639:{items:2},1023:{items:3},1200:{items:4}}});
+                     });
+                   });
+                </script>
+            <?php } ?>
+            </div>
+        <?php /*</div>*/ ?>
+    <?php endif; ?>
+<?php endif; /* @codingStandardsIgnoreEnd */?>

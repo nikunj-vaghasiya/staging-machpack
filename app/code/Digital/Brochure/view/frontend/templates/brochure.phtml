@@ -1,0 +1,33 @@
+<?php
+$PdfFileCollection = $block->getPdfFileCollection();
+/*@codingStandardsIgnoreStart*/
+$_zdcsHelper   = $this->helper('Zdcs\Digital\Helper\Data');
+/*@codingStandardsIgnoreEnd*/
+$mediapath = $_zdcsHelper->getMediaPath();
+$destination_path = $mediapath."brochure"; ?>
+<?php foreach ($PdfFileCollection as $collection) {
+    $bannerDesktopImage = $destination_path.'/'.$collection->getImage();
+    $fileType = $collection->getFileType();
+    $file_value = $collection->getPdfFile();
+    $pdfFile =  $destination_path.'/'.$file_value; ?>
+            <div class="brochure-main-section" id="brochure-section">
+                <div class="pdf-file">
+                    <a href="<?= /* @noEscape */ $block->escapeHtmlAttr($pdfFile) ?>"
+                       target="_blank" title="<?= /* @noEscape */ $collection->getTitle(); ?>"
+                       alt="<?= /* @noEscape */ $collection->getTitle(); ?>" >
+                        <img class="video-preview-image"
+                        src="<?= /* @noEscape */ $bannerDesktopImage  ?>"
+                        alt="<?= /* @noEscape */ $collection->getTitle(); ?>"
+                        title="<?= /* @noEscape */ $collection->getTitle(); ?>" />
+                    </a>
+                    <span class="brochure-title">
+                        <?= /* @noEscape */ $collection->getTitle(); ?>
+                    </span>
+                </div>
+            </div>
+        <?php } ?>
+    <?php if ($block->getPagerHtml()): ?>
+        <div class="order-products-toolbar toolbar bottom">
+            <?= /* @noEscape */ $block->getPagerHtml(); ?>
+        </div>
+    <?php endif ?>

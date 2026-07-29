@@ -1,0 +1,62 @@
+<?php
+$PdfFileCollection = $block->getVideoCollection();
+$v = 1;
+/*@codingStandardsIgnoreStart*/
+$_zdcsHelper   = $this->helper('Zdcs\Digital\Helper\Data');
+/*@codingStandardsIgnoreEnd*/
+$mediapath = $_zdcsHelper->getMediaPath();
+$destination_path = $mediapath."brochure"; ?>
+<?php foreach ($PdfFileCollection as $collection) {
+    $bannerDesktopImage = $destination_path.'/'.$collection->getImage();
+    $fileType = $collection->getFileType();
+    if (strpos($collection->getVideoUrl(), 'embed')!== false) {
+               $videoUrl = $collection->getVideoUrl();
+    } else {
+        $videoUrlArr = explode('?v=', $collection->getVideoUrl());
+        $videoUrl = 'https://www.youtube.com/embed/'.$videoUrlArr[1];
+    } ?>
+        <div class ="video-main-section" id="video-section">
+            <div class="video-main-content">
+                <div class="preview-image-video-section">
+                    <?php /*@codingStandardsIgnoreStart*/ ?>
+                    <a href="javascript:void(0);"
+                       id="brochure_video_link_<?= /* @noEscape */ $v;?>"
+                       title="<?= /* @noEscape */ $collection->getTitle(); ?>"
+                       alt="<?= /* @noEscape */ $collection->getTitle(); ?>"
+                       class="video-icon" onclick="openVideoPopup('brochure_video_link_<?= $v;?>','<?= /* @noEscape */ $videoUrl.'?rel=0&amp;showinfo=0&autoplay=1'; ?>')">
+                       <?php /*@codingStandardsIgnoreEnd*/ ?>
+                        <div class="content-watch-video">
+                        <img class="video-preview-image"
+                             data-src="<?= /* @noEscape */ $bannerDesktopImage  ?>"
+                             src="<?= /* @noEscape */ $bannerDesktopImage  ?>"
+                             title="<?= /* @noEscape */ $collection->getTitle(); ?>"
+                             alt="<?= /* @noEscape */ $collection->getTitle(); ?>" />
+                            <span class="v-btn"></span>
+                        </div>
+                    </a>
+                    <span class="video-title"><?= /* @noEscape */ $collection->getTitle(); ?></span>
+                </div>
+            </div>
+        </div>
+        <?php $v++; } ?>
+        <?php if ($block->getPagerHtml()): ?>
+            <div class="order-products-toolbar toolbar bottom"><?= /* @noEscape */ $block->getPagerHtml(); ?></div>
+        <?php endif ?>
+        <?php /*@codingStandardsIgnoreStart*/ ?>
+        <script>
+                require(['jquery'], function($) {
+                         $(document).on("click", ".popup" , function(e) {
+                        var video = $(".video-wrapper iframe").attr("src");
+                        $("#media-popup").remove();
+                        $("#media-popup").removeClass("show-popup");
+                    });
+                });
+                function openVideoPopup(id,videoUrl){
+                        jQuery("#media-popup").remove();
+                        jQuery("#media-popup").removeClass("show-popup");
+                        jQuery('<div id="media-popup" class="popup"><div class="video-outer-box"><div class="video-wrapper"><iframe src="'+videoUrl+'" frameborder="0" allowfullscreen="" id="myFrame" allow="autoplay;"></iframe></div></div></div>')
+                               .appendTo('.video-brochure-content-section');
+                        jQuery("#media-popup").addClass("show-popup");
+                }
+        </script>
+        <?php /*@codingStandardsIgnoreEnd*/ ?>

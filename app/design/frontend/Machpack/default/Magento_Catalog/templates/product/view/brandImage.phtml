@@ -1,0 +1,12 @@
+<?php
+$zdcsHelper = $this->helper(\Zdcs\Digital\Helper\Data::class);
+$_product = $block->getProduct();
+$attrValue = $_product->getResource()->getAttribute('brand')->getFrontend()->getValue($_product); 
+$brandData = $zdcsHelper->getBrandImage($attrValue);
+$mediaUrl = $zdcsHelper->getMediaPath();
+foreach ($brandData as $data) {
+	$url = $mediaUrl.'amasty/shopby/option_images/slider/'.$data->getSliderImage();
+	 echo "<div class='brand-image'><img src='".$url."' title='$attrValue'></div>";
+
+     }
+?>

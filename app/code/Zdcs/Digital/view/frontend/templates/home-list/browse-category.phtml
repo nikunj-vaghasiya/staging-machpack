@@ -1,0 +1,27 @@
+<?php
+$categories = $block->getChildCategory();
+if ($categories && $categories->getSize() > 0) { ?>
+<section class="browse_category">
+    <p class="section_title"><?= $block->escapeHtml(__("Browse 5,500+ Products")) ?></p>
+    <div class="container browse-category">
+        <?php /*<div class="browse_category_main">*/ ?>
+            <?php foreach ($categories as $category) { ?>
+                <?php if ($category->getSubmenuImage()) { ?>
+                <div class="browse_category_box">
+                    <a href="<?= $block->escapeUrl($category->getUrl()) ?>"
+                        title="<?= $block->escapeHtml($category->getName()) ?>">
+                        <span class="icon <?= $block->escapeHtml($category->getName()) ?>">
+                            <img src="<?= $block->escapeUrl(
+                                $block->getCategoryImageUrl($category->getSubmenuImage())) ?>"
+                                 alt="<?= $block->escapeHtml(
+                                    str_replace(' ', '-', strtolower($category->getName()))); ?>"/>
+                        </span>
+                        <h5><?= $block->escapeHtml($category->getName()) ?></h5>
+                    </a>
+                </div>
+                <?php } ?>
+            <?php } ?>
+        <?php /*</div>*/ ?>
+    </div>
+</section>
+<?php } ?>

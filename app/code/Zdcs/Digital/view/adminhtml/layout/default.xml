@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>Machpack Admin</title>
+        <css src="Zdcs_Digital::css/adminthemes.css" order="10"/>
+        <meta name="viewport" content="width=1024"/>
+        <meta name="format-detection" content="telephone=no"/>
+    </head>
+    <body>
+        <referenceBlock name="copyright">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Zdcs_Digital::page/copyright.phtml</argument>
+            </action>
+        </referenceBlock>
+        <referenceBlock name="logo">
+            <action method="setTemplate">
+               <argument name="template" xsi:type="string">Zdcs_Digital::page/header.phtml</argument>
+            </action>
+            <arguments>
+                <argument name="logo_image_src" xsi:type="string">Zdcs_Digital::images/machpack-logo-admin-main.png</argument>
+            </arguments>
+        </referenceBlock>
+        <!-- <referenceBlock name="version" remove="true"/> -->
+        <referenceBlock name="session.activity.link" remove="true"/>
+        <referenceBlock name="report" remove="true"/>
+        <referenceBlock name="privacyPolicy" remove="true"/>
+    </body>
+</page>

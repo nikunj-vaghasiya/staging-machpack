@@ -1,0 +1,33 @@
+<?php
+/* @codingStandardsIgnoreStart */
+$configHelper = $this->helper(\Digital\Config\Helper\Data::class);
+$tollfree = $configHelper->getStorePhoneNumber()
+/* @codingStandardsIgnoreEnd */
+?>
+<div class="footer-social-links-main">
+    <div class="facebook-main">
+        <a class="facebook" href="<?= /* @noEscape */ $configHelper->getFacebookLink()?>"
+            title="<?= /* @noEscape */ __('Facebook')?>" target="_blank">
+            <?= /* @noEscape */ $configHelper->getFacebookSvgIcon()?></a>
+    </div>
+    <div class="instagram-main">
+        <a class="instagram" href="<?= /* @noEscape */ $configHelper->getInstaLink()?>"
+            title="<?= /* @noEscape */ __('Instagram')?>" target="_blank">
+            <?= /* @noEscape */ $configHelper->getInstaSvgIcon()?></a>
+    </div>
+    <div class="youtube-main">
+        <a class="youtube" href="<?= /* @noEscape */ $configHelper->getYoutubeLink()?>"
+            title="<?= /* @noEscape */ __('Youtube')?>" target="_blank">
+            <?= /* @noEscape */ $configHelper->getYoutubeSvgIcon()?></a>
+    </div>
+    <div class="linkedin-main">
+        <a class="linkedin" href="<?= /* @noEscape */ $configHelper->getLinkedinLink()?>"
+            title="<?= /* @noEscape */ __('Linkedin')?>" target="_blank">
+            <?= /* @noEscape */ $configHelper->getLinkedinSvgIcon()?></a>
+    </div>
+</div>
+<div class="footer-call-main">
+    <?= /* @noEscape */ $configHelper->getContactIcon(); ?>
+    <span>Call Us Now</span>
+    <a href="tel:0403310980" title="<?= /* @noEscape */ $tollfree; ?>"><?=  /* @noEscape */ $tollfree ?></a>
+</div>

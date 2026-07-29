@@ -1,0 +1,5 @@
+<?php /* @codingStandardsIgnoreStart */ $zdcsHelper = $this->helper('Digital\Config\Helper\Data');
+$login_url = $this->getUrl('customer/account/login', ['referer' => base64_encode($this->getUrl('*/*/*', ['_current' => true, '_use_rewrite' => true]))]); /* @codingStandardsIgnoreEnd */?>
+<div class="user-icon">
+    <a href="javascript:void(0)"><?= /* @noEscape */ $zdcsHelper->getSignInIcon();?></a>
+</div>

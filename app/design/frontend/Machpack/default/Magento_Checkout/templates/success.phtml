@@ -1,0 +1,55 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) 2020 Amasty (https://www.amasty.com)
+ * @package Amasty_Checkout
+ */
+?>
+<?php /** @var $block \Magento\Checkout\Block\Onepage\Success */ ?>
+<div class="checkout-success">
+    <div class="success-icon-icon">
+        <span class="success-icon">
+            <svg x="0px" y="0px" width="144px" height="144px" viewBox="0 0 144 144">
+                <g>
+                <path fill="#45B869" d="M122.581,21.456C94.704-6.423,49.352-6.423,21.48,21.449C-6.395,49.321-6.392,94.675,21.483,122.554
+                c27.869,27.869,73.221,27.869,101.095-0.006C150.451,94.675,150.45,49.324,122.581,21.456z M114.78,114.753
+                c-23.572,23.572-61.928,23.574-85.502,0.002c-23.578-23.576-23.575-61.936,0-85.508c23.572-23.571,61.927-23.574,85.505,0.002
+                C138.355,52.822,138.354,91.183,114.78,114.753z M45.365,52.653c0-4.613,3.741-8.356,8.354-8.356c4.612,0,8.354,3.741,8.354,8.356
+                c0,4.616-3.743,8.357-8.354,8.357C49.105,61.01,45.365,57.27,45.365,52.653z M83.25,52.653c0-4.613,3.745-8.356,8.358-8.356
+                c4.612,0,8.354,3.741,8.354,8.356c0,4.616-3.741,8.357-8.354,8.357S83.25,57.27,83.25,52.653z M103.004,86.874
+                c-5.179,11.975-17.306,19.711-30.893,19.711c-13.879,0-26.079-7.775-31.078-19.811c-0.856-2.061,0.121-4.426,2.183-5.283
+                c0.507-0.209,1.033-0.309,1.55-0.309c1.584,0,3.088,0.938,3.733,2.492c3.742,9.01,13.01,14.828,23.612,14.828
+                c10.361,0,19.577-5.822,23.472-14.838c0.888-2.049,3.267-2.992,5.315-2.105C102.945,82.448,103.891,84.827,103.004,86.874z"></path>
+                </g>
+            </svg>
+        </span>
+    </div>
+    <?php if ($block->getOrderId()) :?>
+        <div class="success-messages">
+            <?php if ($block->getCanViewOrder()) :?>
+                <p class="order-id"><?= $block->escapeHtml(__('Your order number is:')) ?>
+                    <a href="<?= /* @noEscape */$block->getViewOrderUrl() ?>"
+                       class="order-number">
+                        <strong>
+                            <?= /* @noEscape */$block->getOrderId() ?>
+                        </strong>
+                    </a>
+                </p>
+                <p class="information"><?= $block->escapeHtml(__('We\'ll email you an order confirmation with details and tracking info.')) ?></p>
+                <div class="actions-toolbar">
+                    <div class="primary">
+                        <a class="action primary continue" href="<?= $block->escapeUrl($block->getContinueUrl()) ?>"><span><?= $block->escapeHtml(__('Continue Shopping')) ?></span></a>
+                    </div>
+                </div>
+            <?php  else : ?>
+                <p class="order-id">
+                    <?= $block->escapeHtml(__('Your order # is:')) ?>
+                    <span>
+                        <?= /* @noEscape */$block->getOrderId() ?>
+                    </span>
+                </p>
+                <p class="information"><?= $block->escapeHtml(__('We\'ll email you an order confirmation with details and tracking info.')) ?></p>
+            <?php endif;?>
+        </div>
+    <?php endif;?>
+</div>

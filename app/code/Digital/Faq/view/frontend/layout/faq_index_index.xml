@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/cms-page.css" />
+        <remove src="css/print.css"/>
+        <remove src="mage/calendar.css"/>
+        <remove src="Amasty_Quickview::js/fancybox/jquery.fancybox.min.css"/>
+        <remove src="Amasty_Base::vendor/slick/amslick.min.css"/>
+        <remove src="Amasty_LibSwiperJs::vendor/swiper/swiper.min.css"/>
+    </head>
+	<body>
+        <referenceContainer name="page.top">
+            <container name="cms.page.banner" label="banner" as="inner-main-banner" after="-" htmlTag="div" htmlClass="inner-main-banner"> 
+            <container name="cms.title.breadcrumb" htmlTag="div" htmlClass="cms-title-breadcrumb" after="faq.banner" />
+            <block class="Digital\Faq\Block\Faq" name="faq.banner" template="Digital_Faq::faq-banner.phtml" cacheable="false" />
+            </container>
+        </referenceContainer>
+        <move element="page.main.title" destination="cms.title.breadcrumb" before="-"/>
+        <move element="breadcrumbs" destination="cms.title.breadcrumb" after="-" />
+		<referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">Home</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">Home</item>
+                    <item name="label" xsi:type="string">Home</item>
+                    <item name="link" xsi:type="string">{{baseUrl}}</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">FAQs</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string">FAQs</item>
+                    <item name="label" xsi:type="string">FAQs</item>
+                </argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="content">
+			<block class="Digital\Faq\Block\Faq" name="faq" template="Digital_Faq::faq.phtml" />
+		</referenceContainer>
+	</body>
+</page>

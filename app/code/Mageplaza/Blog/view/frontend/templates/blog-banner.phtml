@@ -1,0 +1,6 @@
+<?php /* @codingStandardsIgnoreStart */ 
+$mainImage = $this->helper(\Mageplaza\Blog\Helper\Data::class)->getBlogBanner();
+/* @codingStandardsIgnoreEnd */
+if ($mainImage): ?>
+<div class="category-image"><img src="<?= /* @noEscape */ $mainImage; ?>" alt="blog Image" /></div>
+<?php endif; ?>

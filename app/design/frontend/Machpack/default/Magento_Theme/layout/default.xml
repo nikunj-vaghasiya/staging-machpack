@@ -1,0 +1,104 @@
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<head>
+    <remove src="fonts/opensans/light/opensans-300.woff2"/>
+    <remove src="fonts/opensans/regular/opensans-400.woff2"/>
+    <remove src="fonts/opensans/semibold/opensans-600.woff2"/>
+    <remove src="fonts/opensans/bold/opensans-700.woff2"/>
+    <css src="css/header.css" />
+    <css src="css/footer.css" />
+    <css src="css/general.css" />
+    <remove src="css/styles-l.css" />
+    <remove src="css/styles-m.css" />
+</head>
+<body>
+	<referenceBlock name="register-link" remove="true" />
+	<referenceContainer name="footer_links" remove="true" />
+    <referenceBlock name="catalog.compare.link" remove="true" />
+    <referenceBlock name="form.subscribe" remove="true" />
+    <referenceBlock name="header.panel.wrapper" remove="true" />
+    <referenceBlock name="store.links" remove="true" />
+	<!-- <referenceContainer name="header.panel">
+            <block class="Magento\Framework\View\Element\Template" name="top-header-links" as="top-header-links" template="Magento_Theme::html/top-header-links.phtml"/>
+    </referenceContainer> -->
+    <move element="minicart" destination="header-links-main" after="-" />
+    <move element="top.search" destination="header-links-main" after="mobile-search" />
+    <!-- <move element="menu-usericon" destination="header-links-main" before="minicart"/> -->
+    <move element="navigation.sections" destination="header.container" after="header-top-main" />
+    <move element="header-top-logo-left" destination="header-top-main" before="-" />
+    <move element="header.links" destination="header-links-main" after="header.phone"/>
+    <move element="wish-list-link" destination="header-links-main" before="minicart"/>
+    <referenceContainer name="header.container">
+        <container name="header-top-main" label="Page Header" as="header-top-main" htmlTag="div" htmlClass="header-top-main">
+            <container name="header-top-logo-left" label="Page Header" as="header-top-logo-left" htmlTag="div" htmlClass="header-logo-left">
+                    <block class="Magento\Framework\View\Element\Template" name="menu-toggle-nav" template="Magento_Theme::html/nav-toggle.phtml" />
+            </container>
+            <container name="header-top-logo" label="Page Header" as="header-top-logo" htmlTag="div" htmlClass="header-top-logo">
+                <block class="Magento\Theme\Block\Html\Header\Logo" name="logo">
+                    <arguments>
+                        <argument name="logoPathResolver" xsi:type="object">Magento\Theme\ViewModel\Block\Html\Header\LogoPathResolver</argument>
+                        <argument name="logo_size_resolver" xsi:type="object">Magento\Theme\ViewModel\Block\Html\Header\LogoSizeResolver</argument>
+                    </arguments>
+                </block>
+                <!-- <container name="logo-main-header-top-left" label="Page Header" as="logo-main-header-top-left" htmlTag="div" htmlClass="logo-main-header-top-left">
+                </container> -->
+            </container>
+            <container name="header-top-right" label="Page Header" as="header-top-right" htmlTag="div" htmlClass="header-top-right" after="header-top-logo">
+                <container name="header-wrapper" label="Page Header" as="header-wrapper" htmlTag="div" htmlClass="header content">
+                    <container name="header-links-main" label="Page Header" as="header-links-main" htmlTag="div" htmlClass="header-links-main">
+                        <block class="Magento\Framework\View\Element\Template" name="header.phone" as="header-phone" template="Magento_Theme::html/header-top-links.phtml" after="top.search"/>
+                        <block class="Magento\Framework\View\Element\Template" name="mobile.search" as="mobile-search" template="Magento_Theme::html/mobile-search.phtml" before="-"/>
+                        <block class="Magento\Wishlist\Block\Link" name="wish-list-link" after="my-account-link">
+                            <arguments>
+                                <argument name="sortOrder" xsi:type="number">60</argument>
+                            </arguments>
+                        </block>
+                    </container>
+                </container>
+            </container>
+        </container>
+    </referenceContainer>
+    <!-- <referenceBlock name="header.links">
+            <block class="Magento\Framework\View\Element\Template" name="header.phone" as="header-phone" template="Magento_Theme::html/header-top-links.phtml" after="-"/>
+        </referenceBlock> -->
+    <referenceContainer name="footer">
+    	<block class="Magento\Framework\View\Element\Template" name="footer-section" as="footer-sections" template="Magento_Theme::html/footer-links.phtml" after="-" >
+            <block class="Magento\Cms\Block\Block" name="footer.top.block">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_top_content</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Block" name="footer.middle.left">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_logo</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Newsletter\Block\Subscribe" name="footer.newsletter" as="footer.newsletter" template="Magento_Newsletter::subscribe.phtml"/>
+            <block class="Magento\Framework\View\Element\Template" name="footer.links.social" as="footer.links.social" template="Magento_Theme::html/footer-social-links.phtml"/>
+            <block class="Magento\Cms\Block\Block" name="footer.links.quick">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_links_1</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Block" name="footer.links.products">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_links_2</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Block" name="footer.links.support">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_links_3</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Cms\Block\Block" name="footer.links.contact">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer_links_4</argument>
+                </arguments>
+            </block>
+		</block>
+    </referenceContainer>
+    <referenceContainer name="footer-container">
+        <block class="Magento\Framework\View\Element\Template" name="footer-chat" as="footer-chat-backtotop" template="Magento_Theme::html/back-to-top.phtml" after="footer" cacheable="false"/>
+    </referenceContainer>
+    <move element="copyright" destination="footer-section" after="-"/>
+</body>
+</page>

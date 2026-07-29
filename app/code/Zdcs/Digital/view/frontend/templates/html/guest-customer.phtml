@@ -1,0 +1,13 @@
+<?php if (!$block->isLoggedIn()): ?>
+    <div class="login-icon">
+        <div class="login-icon-wrap">
+            <a class="user-icon"
+               href="<?= /* @noEscape */ $block->getHref();?>"
+               title="<?= $block->escapeHtml(__('Login / Register'));?>">
+                <span class="icon-tag">
+                    <!-- ?php echo $this->helper('Digital\Config\Helper\Data')->getUserIcon();?> -->
+                </span>
+            </a>
+        </div>
+    </div>
+<?php endif;?>

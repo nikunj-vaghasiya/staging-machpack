@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-login" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="styles" />
+    <head>
+        <title>Machpack Admin Panel</title>
+        <meta name="viewport" content="width=1024"/>
+        <meta name="format-detection" content="telephone=no"/>
+        <link src="requirejs/require.js"/>
+        <css src="extjs/resources/css/ext-all.css"/>
+        <css src="extjs/resources/css/ytheme-magento.css"/>
+    </head>
+    <body>
+        <referenceContainer name="legal" remove="true"/>
+        <referenceContainer name="page.menu" remove="true"/>
+        <referenceContainer name="header" remove="true"/>
+        <referenceBlock name="page.title" remove="true"/>
+        <referenceBlock name="user" remove="true"/>
+        <referenceBlock name="global.search" remove="true"/>
+        <referenceBlock name="notification.messages" remove="true"/>
+
+        <!-- @todo ui: - end -->
+
+        <move element="messages" destination="login.content" before="-"/>
+        <move element="copyright" destination="login.footer" before="-"/>
+        <move element="logo" destination="login.header" before="-"/>
+        <referenceBlock name="logo">
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Zdcs_Digital::page/header.phtml</argument>
+            </action>
+            <arguments>
+                <argument name="logo_image_src" xsi:type="string">Zdcs_Digital::images/Machpack_logo.png</argument>
+            </arguments>
+        </referenceBlock>  
+    </body>
+</page>
+

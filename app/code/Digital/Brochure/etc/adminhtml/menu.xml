@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Digital_Brochure::parent" title="Video / Brochures" module="Digital_Brochure" resource="Digital_Brochure::parent" sortOrder="20" parent="Zdcs_Digital::23Digital" />
+        <add id="Digital_Brochure::brochure_manage" title="Manage Video / Brochures" module="Digital_Brochure" resource="Digital_Brochure::brochure_manage" parent="Digital_Brochure::parent" sortOrder="1" action="brochure/index/index" />
+        <add id="Digital_Brochure::brochure_settings" title="Configuration" module="Digital_Brochure" sortOrder="130" parent="Digital_Brochure::parent" action="adminhtml/system_config/edit/section/brochure" resource="Digital_Brochure::brochure_settings"/>
+    </menu>
+</config>

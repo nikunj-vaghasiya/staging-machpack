@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Digital_Service::parent" title="Home - Explore Section" module="Digital_Service" sortOrder="40" resource="Digital_Service::parent" parent="Zdcs_Digital::23Digital"/>
+        <add id="Digital_Service::manage" title="Manage Explore Section" module="Digital_Service" sortOrder="10" parent="Digital_Service::parent" action="service/index/" resource="Digital_Service::manage"/>
+        <add id="Digital_Service::settings" title="Configuration" module="Digital_Service" sortOrder="20" parent="Digital_Service::parent" action="adminhtml/system_config/edit/section/service" resource="Digital_Service::settings"/>       
+    </menu>
+</config>

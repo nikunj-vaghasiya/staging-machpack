@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2015 Zdcs. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../Backend/etc/menu.xsd">
+    <menu>
+        <add id="Zdcs_Digital::23Digital" title="23Digital Menu" module="Zdcs_Digital" sortOrder="10" resource="Zdcs_Digital::23Digital"/> 
+        <!-- <add id="Digital_Config::parent" title="General Configurations" module="Digital_Config" sortOrder="0" resource="Digital_Config::parent" parent="Zdcs_Digital::23Digital" />
+
+        <add id="Digital_Config::settings" title="Configuration" module="Digital_Config" sortOrder="1"
+             parent="Zdcs_Digital::23Digital" action="adminhtml/system_config/edit/section/digitalconfig" resource="Digital_Config::settings"/> -->      
+    </menu>
+</config>

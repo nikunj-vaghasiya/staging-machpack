@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Digital\Checkout\Api\Data\AdditionalFieldsInterface" type="Digital\Checkout\Model\AdditionalFields" />
+    <preference for="Digital\Checkout\Api\AdditionalFieldsManagementInterface" type="Digital\Checkout\Model\AdditionalFieldsManagement" />
+    <preference for="Digital\Checkout\Api\GuestAdditionalFieldsManagementInterface" type="Digital\Checkout\Model\GuestAdditionalFieldsManagement" />
+</config>

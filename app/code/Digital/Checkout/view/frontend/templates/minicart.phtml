@@ -1,0 +1,30 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var $block \Magento\Checkout\Block\Cart\Sidebar */
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$priceHelper   = $objectManager->create('Magento\Framework\Pricing\Helper\Data');
+$value         = 0;
+$priceEmpty    = $priceHelper->currency($value, true, false);
+?>
+
+<div data-block="minicart" class="minicart-wrapper">
+    <a class="action showcart" href="<?= /* @escapeNotVerified */
+    $block->getShoppingCartUrl() ?>"
+       data-bind="scope: 'minicart_content'">
+        <span class="text-min-cart"><?= /* @escapeNotVerified */
+            __('Back To Cart') ?></span>
+		<svg x="0px" y="0px" width="26px" height="22.666px" viewBox="0 0 26 22.666">
+        <path fill="#39BFBC" d="M8.309,15.111L8.309,15.111c0.002,0,0.003-0.001,0.004-0.001h13.699c0.336,0,0.633-0.224,0.727-0.548 L25.76,3.985c0.064-0.228,0.02-0.473-0.123-0.663s-0.365-0.301-0.604-0.301H6.566l-0.54-2.43C5.95,0.246,5.643,0,5.289,0H0.756 C0.338,0,0,0.338,0,0.755c0,0.417,0.338,0.756,0.756,0.756h3.927c0.095,0.431,2.584,11.631,2.728,12.275 c-0.803,0.35-1.366,1.15-1.366,2.08c0,1.25,1.017,2.267,2.267,2.267h13.701c0.416,0,0.756-0.338,0.756-0.756 c0-0.417-0.34-0.755-0.756-0.755H8.311c-0.417,0-0.755-0.339-0.755-0.756C7.556,15.45,7.894,15.112,8.309,15.111z M24.031,4.533 l-2.59,9.066H8.917L6.902,4.533H24.031z"/>
+        <path fill="#39BFBC" d="M7.556,20.399c0,1.25,1.017,2.267,2.267,2.267c1.25,0,2.267-1.017,2.267-2.267s-1.017-2.267-2.267-2.267 C8.572,18.133,7.556,19.149,7.556,20.399z M9.822,19.644c0.417,0,0.755,0.339,0.755,0.756s-0.339,0.756-0.755,0.756 s-0.756-0.339-0.756-0.756S9.406,19.644,9.822,19.644z"/>
+        <path fill="#39BFBC" d="M18.234,20.399c0,1.25,1.016,2.267,2.266,2.267s2.268-1.017,2.268-2.267s-1.018-2.267-2.268-2.267 S18.234,19.149,18.234,20.399z M20.5,19.644c0.416,0,0.756,0.339,0.756,0.756s-0.34,0.756-0.756,0.756s-0.756-0.339-0.756-0.756 S20.084,19.644,20.5,19.644z"/>
+        </svg>        
+    </a>
+</div>
+
+

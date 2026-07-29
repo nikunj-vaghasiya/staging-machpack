@@ -1,0 +1,35 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * Top menu for store
+ *
+ * @var $block \Magento\Theme\Block\Html\Topmenu
+ */
+
+$columnsLimit = $block->getColumnsLimit() ?: 0;
+$_menuHtml = $block->getHtml('level-top', 'submenu', $columnsLimit)
+?>
+<?php /* @codingStandardsIgnoreStart */ $zdcsHelper = $this->helper('Zdcs\Digital\Helper\Data'); /* @codingStandardsIgnoreEnd */ ?>
+<?php $baseUrl = $zdcsHelper->getBaseUrl(); ?>
+<nav class="navigation" data-action="navigation">
+    <ul data-mage-init='{"menu":{"responsive":true, "expanded":true, "position":{"my":"left top","at":"left bottom"}}}'>
+        <?= /* @noEscape */ $_menuHtml?>
+        <?= $block->getChildHtml() ?>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu service-menu" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'services-parts';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Services & Parts'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu brochure-menu" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'brochure';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Resources'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item Installation-menu" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'about-us';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Installations'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu book-service" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'bookservice';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Book a Service'); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu contact-faq" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'faqs';?>" class="level-top" role="faqs"><?= /* @noEscape */ __("FAQ'S"); ?></a>
+        </li>
+        <li class="level0 nav-0 category-item level-top ui-menu-item custom-menu contact-menu" role="presentation"><a href="<?= /* @noEscape */ $baseUrl.'contact-us';?>" class="level-top" role="menuitem"><?= /* @noEscape */ __('Contact Us'); ?></a>
+        </li>
+    </ul>
+</nav>

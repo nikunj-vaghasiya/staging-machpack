@@ -1,0 +1,8 @@
+<?php
+$helper = $this->helper('Zdcs\Digital\Helper\Data');
+$delivery = $helper->getFastDelivery();
+if($delivery == 1) { ?>
+	<div class="fast-delivey-section">
+		<img src="<?php echo $this->getViewFileUrl('images/fast-d.png'); ?>">
+	</div>
+<?php } ?>

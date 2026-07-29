@@ -1,0 +1,56 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/**
+ * Template for displaying grouped product price
+ */
+?>
+<?php
+$minProduct = $block->getSaleableItem()
+    ->getPriceInfo()
+    ->getPrice(\Magento\Catalog\Pricing\Price\FinalPrice::PRICE_CODE)
+    ->getMinProduct();
+
+if ($minProduct) {
+    $regularPrice = $minProduct->getPriceInfo()->getPrice('regular_price')->getValue();
+    $specialPrice = $minProduct->getPriceInfo()->getPrice('special_price')->getValue();
+    $amountRender = $block->getRendererPool()
+        ->createAmountRender(
+            $minProduct->getPriceInfo()->getPrice('final_price')->getAmount(),
+            $minProduct,
+            $minProduct->getPriceInfo()->getPrice('final_price'),
+            ['include_container' => true]
+        );
+    $regularAmountRender = $block->getRendererPool()
+        ->createAmountRender(
+            $minProduct->getPriceInfo()->getPrice('regular_price')->getAmount(),
+            $minProduct,
+            $minProduct->getPriceInfo()->getPrice('regular_price'),
+            ['include_container' => true]
+        );
+?>
+    <?php if ($specialPrice): ?>
+        <?php
+            $specialAmountRender = $block->getRendererPool()
+            ->createAmountRender(
+                $minProduct->getPriceInfo()->getPrice('special_price')->getAmount(),
+                $minProduct,
+                $minProduct->getPriceInfo()->getPrice('special_price'),
+                ['include_container' => true]
+            );
+        ?>
+        <span class="old-price">
+            <?= $regularAmountRender->toHtml(); ?>
+        </span>
+        <span class="special-price">
+            <?= $specialAmountRender->toHtml(); ?>
+        </span>
+    <?php else :?>
+        <span class="old-price">
+        </span>
+        <?= $regularAmountRender->toHtml(); ?>
+    <?php endif; ?>
+<?php } ?>

@@ -1,0 +1,60 @@
+<?php
+$img = '';
+/* @codingStandardsIgnoreStart */
+$_zdcsHelper   = $this->helper('Zdcs\Digital\Helper\Data');
+$checkDevice   = $_zdcsHelper->checkDevice();
+/* @codingStandardsIgnoreEnd */
+if ($block->isEnabled()) { ?>
+    <?php $defaultLazyImage = $block->getViewFileUrl('images/loader-1.svg');?>
+<div class="digital-homebanner-main">
+    <div class="digital-banner owl-carousel">
+        <?php foreach ($block->getLoadedBannerCollection() as $k => $value) {
+            $class = 'center';
+            $mediapath = $block->getMediaUrl();
+            $destination_path = $mediapath."homebanner";
+            if ($value->getContentAlign() == 2) { $class = "right";
+            } elseif ($value->getContentAlign() == 3) { $class="left";}
+            $bannerDesktopImage = $block->getImageUrl($destination_path.'/'.$value->getImage());
+            $bannerMobileImage = $block->getImageUrl($destination_path.'/'.$value->getMobileImage());
+            $bannerTabletImage = $block->getImageUrl($destination_path.'/'.$value->getTabletImage());
+            /* @codingStandardsIgnoreStart */
+            /*$isDesktopImage = @GetImageSize($bannerDesktopImage);
+            $isMobileImage = @GetImageSize($bannerMobileImage);
+            $isTabletImage = @GetImageSize($bannerTabletImage);*/
+
+            $isDesktopImage = $bannerDesktopImage;
+            $isMobileImage = $bannerMobileImage;
+            $isTabletImage = $bannerTabletImage;
+            /* @codingStandardsIgnoreEnd */ ?>
+            <?php if ($checkDevice == 1 && $isMobileImage) { ?>
+                <?php $img = $bannerMobileImage; ?>
+            <?php } elseif ($checkDevice == 2 && $isTabletImage) { ?>
+                <?php $img = $bannerTabletImage; ?>
+            <?php } elseif ($checkDevice != 1 && $checkDevice != 2 && $isDesktopImage) { ?>
+                <?php $img = $bannerDesktopImage; ?>
+            <?php } ?>
+            <?php if ($img && $img != '') {?>
+                <div class="item">
+                    <div class="banner-img">
+                       <?php if ($value->getBannerUrl()) { ?>
+                       <a href="<?= /* @noEscape */ $value->getBannerUrl(); ?>"
+                        title="<?= /* @noEscape */ $value->getBannerTitle(); ?>">
+                        <img src="<?= /* @noEscape */$img  ?>"
+                        alt="<?= /* @noEscape */ $value->getBannerTitle(); ?>"
+                        title="<?= /* @noEscape */ $value->getBannerTitle();?>"/>
+                        </a>
+                        <?php } else { ?>
+                        <img src="<?= /* @noEscape */$img  ?>"
+                        alt="<?= /* @noEscape */ $value->getBannerTitle(); ?>"
+                        title="<?= /* @noEscape */ $value->getBannerTitle();?>"/>
+                        <?php } ?>
+                    </div>
+                </div>
+            <?php } ?>
+        <?php } ?>
+    </div>
+</div>
+<script>
+    require(['homepage-custom']);
+</script>
+<?php } ?>

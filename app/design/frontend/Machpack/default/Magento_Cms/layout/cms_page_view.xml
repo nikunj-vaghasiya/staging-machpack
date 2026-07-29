@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/cms-page.css"/>
+        <remove src="css/print.css"/>
+        <remove src="mage/calendar.css"/>
+        <!-- <remove src="Amasty_Quickview::js/fancybox/jquery.fancybox.min.css"/> -->
+        <remove src="Amasty_Base::vendor/slick/amslick.min.css"/>
+        <remove src="Amasty_LibSwiperJs::vendor/swiper/swiper.min.css"/>
+    </head>
+    <body>
+    	<referenceContainer name="page.top">
+            <container name="cms.page.banner" label="banner" as="inner-main-banner" after="-" htmlTag="div" htmlClass="inner-main-banner">
+            	<container name="cms.breadcrumbs.title" label="title-breadcrumb" as="title-breadcrumb" before="-" htmlTag="div" htmlClass="cms-title-breadcrumb"/>
+            	<block class="Magento\Framework\View\Element\Template" name="cms.banner" template="Digital_Config::cms/banner.phtml"  before="-"/>
+        	</container>
+        </referenceContainer>
+    	<move element="page.main.title" destination="cms.breadcrumbs.title" before="-"/>
+    	<move element="breadcrumbs" destination="cms.breadcrumbs.title" after="-" /> 
+        <referenceContainer name="content">
+            <container name="cms.page.wrapper" as="page-main-wrapper" after="-" htmlTag="div" htmlClass="custom-wrapper">
+                <block class="Magento\Cms\Block\Page" name="cms_page"/>
+            </container>
+        </referenceContainer>
+    </body>
+</page>

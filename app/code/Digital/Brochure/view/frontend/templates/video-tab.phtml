@@ -1,0 +1,18 @@
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<?php $_zdcsHelper   = $this->helper('Zdcs\Digital\Helper\Data'); ?>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+<div class="product data items">
+     <div class="video-brochure-tab-section">
+        <div class="item title video active" data-role="collapsible">
+            <a class="switch" href="<?= /* @noEscape */ $_zdcsHelper->getBaseUrl()?>brochure/video">Videos</a>
+        </div>
+        <div class="item title brochures" data-role="collapsible">
+            <a class="switch" href="<?= /* @noEscape */ $_zdcsHelper->getBaseUrl()?>brochure">Brochure</a>
+        </div>
+    </div>
+    <div class="video-brochure-content-section">
+        <div id="tab-video" class="item content" data-role="content">
+            <?= $block->getChildHtml('tab-section-video');?>
+        </div>
+    </div>
+</div>

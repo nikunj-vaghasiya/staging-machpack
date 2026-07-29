@@ -1,0 +1,43 @@
+<div class="footer_top">
+    <?= /* @noEscape */ $this->getChildHtml('footer.top.block');?>
+</div>
+<div class="footer_middle">
+    <div class="footer_middle_left">
+        <?= /* @noEscape */ $this->getChildHtml('footer.middle.left');?>
+        <div class="newsletter-main">
+            <?php echo $this->getChildHtml('footer.newsletter');?>
+        </div>
+    </div>
+    <div class="footer_content cf">
+        <div class="follow-us">
+            <?= /* @noEscape */ $this->getChildHtml('footer.links.social');?>
+        </div>
+        <div class="footer_links">
+            <div class="f_box">
+                <h3 class="f_link1"><?= /* @noEscape */ __('Quick Links'); ?></h3>
+                <div class="f_links">
+                    <?= /* @noEscape */ $this->getChildHtml('footer.links.quick');?>
+                </div>
+            </div>
+           <div class="f_box">
+                <h3 class="f_link2"><?= /* @noEscape */ __('Products'); ?></h3>
+                <div class="f_links">
+                    <?= /* @noEscape */ $this->getChildHtml('footer.links.products');?>
+                </div>
+            </div>
+            <div class="f_box">
+                <h3 class="f_link3"><?= /* @noEscape */ __('Support'); ?></h3>
+                <div class="f_links">
+                    <?= /* @noEscape */ $this->getChildHtml('footer.links.support');?>
+                </div>
+            </div>
+            <div class="f_box">
+                <h3 class="f_link4"><?= /* @noEscape */ __('Contact Info'); ?></h3>
+                <div class="f_links">
+                    <?= /* @noEscape */ $this->getChildHtml('footer.links.contact');?>
+                </div>
+            </div>
+        </div>
+        <?= /* @noEscape */ $this->getChildHtml('copyright');?>
+    </div>
+</div>

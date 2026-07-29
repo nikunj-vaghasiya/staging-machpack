@@ -1,0 +1,173 @@
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<?php
+  $helper = $this->helper(\Digital\Bookservice\Helper\Data::class);
+  $zdcshelper = $this->helper(\Zdcs\Digital\Helper\Data::class);
+  $moduleName = $zdcshelper->getModuleName();
+  /* $enquiryType us in backend to bifurcate the form*/
+  $enquiryTypeTitle = $enquiryType = __("Book A Service");
+?>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+<?php
+$storeID = $block->getStoreId();
+if ($helper->isEnabled()): ?>
+  <?php $siteKey = $helper->Sitekey();?>
+  <?php /*@codingStandardsIgnoreStart*/ ?>
+  <script src="https://www.google.com/recaptcha/api.js?render=<?php echo trim($siteKey); ?>"></script>
+
+<div class="container">
+  <?php if ($moduleName == 'bookservice') {
+    /*echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('service_img_section')->toHtml();*/
+    echo $this->getLayout()->createBlock('Magento\Cms\Block\Block')->setBlockId('service_content_section')->toHtml();
+  } else {
+    $enquiryTypeTitle = $enquiryType = __("Services & Parts");
+  } ?>
+  <?php /*@codingStandardsIgnoreEnd*/ ?>
+<div class="service-form-content-main">
+  <div class="service-form-wrap">
+    <form class="form service"
+      action="<?= /* @noEscape */ $block->getBaseUrl().'bookservice/index/post';?>"
+      id="service-form"
+      method="post"
+      data-mage-init='{"validation":{}}'>
+      <fieldset class="fieldset">
+        <h2><?= $block->escapeHtmlAttr($enquiryTypeTitle);?></h2>
+        <div class="service-box">
+          <input type="hidden"
+                 class="website-id"
+                 name="stores"
+                 id ="<?= /* @noEscape */ $block->getStoreId() ?>"
+                 value="<?= /* @noEscape */ $block->getStoreId() ?>"
+          >
+          <input type="hidden"
+               class="form_enquiry_type"
+               name="enquiry_type"
+               id ="enquiry_type"
+               value="<?= $block->escapeHtmlAttr($enquiryType); ?>"
+          >
+          <input type="hidden" name="recaptcha_response" id="recaptchaResponse">
+          <div class="field name required">
+            <div class="field-inner">
+              <div class="control">
+                <?php /*@codingStandardsIgnoreStart*/ ?>
+                <input name="name"
+                       placeholder="<?= $block->escapeHtmlAttr(__('Name*'));?>"
+                       id="name" title="<?= $block->escapeHtmlAttr(__('Name')); ?>"
+                       value="<?= $block->escapeHtmlAttr($helper->getPostValue('name') ?: $this->helper('Magento\Contact\Helper\Data')->getUserName()) ?>"
+                       class="input-text"
+                       type="text"
+                       data-validate="{required:true}"
+                       maxlength="100"
+                />
+                <?php /*@codingStandardsIgnoreEnd*/ ?>
+              </div>
+            </div>
+          </div>
+          <div class="field email required">
+            <div class="field-inner">
+              <div class="control">
+                <input
+                  name="email"
+                  id="email"
+                  title="<?= $block->escapeHtmlAttr(__('Email')) ?>"
+                  placeholder="<?= $block->escapeHtmlAttr(__('Email*')) ?>"
+                  value="<?= $block->escapeHtmlAttr($helper->getPostValue('email') ?: $helper->CustomerEmail())?>"
+                  class="input-text"
+                  type="email"
+                  data-validate="{required:true, 'validate-email':true}"
+                  maxlength="75"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="field phone required">
+            <div class="field-inner">
+              <div class="control">
+                <input
+                  name="phone"
+                  id="phone"
+                  placeholder="<?= $block->escapeHtmlAttr(__('Phone*')); ?>"
+                  title="<?= $block->escapeHtmlAttr(__('Phone')) ?>"
+                  class="input-text"
+                  value="<?= $block->escapeHtmlAttr($helper->getPostValue('phone'))?>"
+                  data-validate="{required:true}"
+                  type="number"
+                  maxlength="10"
+                />
+              </div>
+            </div>
+          </div>
+          <?php if ($moduleName !== 'bookservice') { ?>
+            <div class="field company">
+              <div class="field-inner">
+                <div class="control">
+                  <input type="text"
+                         class="company-id"
+                         name="company_name"
+                         placeholder="<?= $block->escapeHtmlAttr(__('Company Name')); ?>"
+                         title="<?= $block->escapeHtmlAttr(__('Company Name')) ?>"
+                         id ="company_name"
+                         value=""
+                  >
+                </div>
+              </div>
+            </div>
+          <?php } ?>
+          <div class="field message">
+            <div class="field-inner">
+              <div class="control">
+              <?php /*@codingStandardsIgnoreStart*/ ?>
+                <textarea name="message" placeholder="<?= $block->escapeHtmlAttr(__('Message')) ?>" id="message" title="<?= $block->escapeHtmlAttr(__('Message')) ?>" class="input-text" cols="5" rows="3" maxlength="2000"><?= $block->escapeHtmlAttr($helper->getPostValue('message'))?></textarea>
+              <?php /*@codingStandardsIgnoreEnd*/ ?>
+              </div>
+            </div>
+          </div>
+          <div class="field btn-wrap">
+            <div class="required">
+              <div style="display:none;">
+                <label>Keep this field blank</label>
+                <input type="text" name="hidecaptcha" id="honeypot" />
+              </div>
+              <div class="field-inner">
+                <div class="primary">
+                  <input type="hidden" name="hideit" id="hideit" value="" />
+                  <button type="submit"
+                          title="<?= $block->escapeHtmlAttr(__('Submit')) ?>"
+                          class="action btn submit btn-blue primary">
+                    <span><?= $block->escapeHtml(__('Submit')) ?></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+  <div class="bookservice-map-image">
+    <img src="<?= /* @noEscape */ $block->getViewFileUrl('images/index01_24.png'); ?>">
+  </div>
+</div>
+</div>
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<script>
+ require([
+        'jquery',
+    ], function($) {
+        var service = $('#service-form');
+        grecaptcha.ready(function () {
+            grecaptchaExecute(grecaptcha);
+        });
+
+        setInterval(function(){
+            grecaptchaExecute(grecaptcha);
+        },60000);
+    });
+ function grecaptchaExecute(grecaptcha){
+    grecaptcha.execute('<?php echo $siteKey?>', { action: 'service' }).then(function (token) {
+        var recaptchaResponse = document.getElementById('recaptchaResponse');
+        recaptchaResponse.value = token;
+    });
+}
+</script>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+<?php endif;?>

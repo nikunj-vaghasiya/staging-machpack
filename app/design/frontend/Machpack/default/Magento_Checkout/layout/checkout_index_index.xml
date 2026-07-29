@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="footer-container" remove="true"/>
+        <referenceBlock name="header.container" remove="true" />
+        <move element="logo" destination="checkout.logo" before="-"/>
+        <referenceContainer name="main.content">
+            <container name="checkout.header.panel.wrapper" htmlClass="checkout-header" htmlTag="div" before="-">
+                <container name="checkout.logo" htmlClass="checkout-logo" htmlTag="div" before="-">
+                </container>
+                <container name="checkout.minicart" htmlClass="checkout-minicart" htmlTag="div" after="-">
+                    <block class="Magento\Checkout\Block\Cart\Sidebar" name="back-to-minicart" template="Digital_Checkout::minicart.phtml">
+                    </block>
+                </container>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="checkout.root">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="checkout" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="steps" xsi:type="array">
+                                    <item name="children" xsi:type="array">
+                                        <item name="shipping-step" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="shippingAddress" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <!-- The name of the form the field belongs to -->
+                                                        <item name="shipping-address-fieldset" xsi:type="array">
+                                                            <item name="children" xsi:type="array">
+                                                                <item name="company" xsi:type="array">
+                                                                    <item name="visible" xsi:type="boolean">true</item>
+                                                                    <!-- <item name="config" xsi:type="array">
+                                                                    </item> -->
+                                                                </item>
+                                                                <item name="telephone" xsi:type="array">
+                                                                    <item name="config" xsi:type="array">
+                                                                        <item name="placeholder" xsi:type="string">Phone no.</item>
+                                                                    </item>
+                                                                </item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

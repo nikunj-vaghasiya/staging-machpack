@@ -1,0 +1,18 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var $block \Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit */
+?>
+<?php $helper = $this->helper('Digital\Config\Helper\Data');?>
+<?php if ($block->isProductVisibleInSiteVisibility()): ?>
+    <a class="action action-edit"
+       href="<?= /* @escapeNotVerified */ $block->getConfigureUrl() ?>"
+       title="<?= $block->escapeHtml(__('Edit item parameters')) ?>">
+    <?php echo $helper->getEditSvgIcon(); ?>
+   </a>
+<?php endif  ?>

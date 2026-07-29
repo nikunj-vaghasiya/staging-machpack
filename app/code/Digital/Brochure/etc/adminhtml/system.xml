@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="digital" translate="label" sortOrder="201">
+            <label>Digital</label>
+        </tab>
+        <section id="brochure" translate="label" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Video / Brochure</label>
+            <tab>digital</tab>
+            <resource>Digital_Brochure::configration</resource>
+            <!--  Genaral Settings -->
+            <group id="genaral_setting"
+                   translate="label"
+                   type="text"
+                   sortOrder="10"
+                   showInDefault="1"
+                   showInWebsite="1"
+                   showInStore="1">
+                <label>General Settings</label>
+                <field id="enable_menu"
+                       translate="label"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                  <label>Enable Video / Brochure</label>
+                  <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="main_banner" translate="label" type="image" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="1">
+                        <label>Video / Brochure Page Banner</label>
+                        <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                        <upload_dir config="system/filesystem/media" scope_info="1">wysiwyg/brochure</upload_dir>
+                        <base_url type="media" scope_info="1">wysiwyg/brochure</base_url>
+                        <comment>Image Dimension: W1920px * H250px</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,108 @@
+<?php use Magento\Framework\App\Action\Action; ?>
+<?php $collection = $block->getFeatureProductCollection(); ?>
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<?php $zdcsHelper = $this->helper('Zdcs\Digital\Helper\Data'); ?>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+<?php $checkDevice = $zdcsHelper->checkDevice(); ?>
+<?php if ($collection && $collection->getSize()):?>
+    <div class="wow fadeInLeft" data-wow-delay="0.1s">
+    <div class="container">
+    <h2 class="title-center section-title">
+        <?= $block->escapeHtml(__('Featured Products')) ?>
+    </h2>
+    <?= $block->getChildHtml('page.messages.popular'); ?>
+    <div class="products wrapper grid products-grid">
+        <div class="products list items product-items featured-products owl-carousel">
+            <?php $timedelay = 0.2; ?>
+            <?php foreach ($collection as $_popularProduct):?>
+                <?php $productImage = $block->getImage($_popularProduct, 'category_page_grid'); ?>
+            <div class="item product product-item wow fadeInUp"
+                 data-wow-delay="<?= /* @noEscape */ $timedelay.'s'; ?>">
+                <div class="product-item-info">
+                    <a href="<?= /* @noEscape */ $_popularProduct->getProductUrl() ?>"
+                       class="product-item-image"
+                       title="<?= /* @noEscape */ $_popularProduct->getName() ?>">
+                        <?= /* @noEscape */ $productImage->toHtml(); ?>
+                    </a>
+                    <?php if ($_popularProduct->getOnSale()) { ?>
+                        <div class="sale-label"><?= $block->escapeHtml(__('On Sale')) ?></div>
+                    <?php } ?>
+                    <?php $final_price   = $_popularProduct->getPriceInfo()
+                    ->getPrice('final_price')->getAmount()->getBaseAmount();
+                    $regular_price = $_popularProduct->getPriceInfo()
+                    ->getPrice('regular_price')->getAmount()->getBaseAmount();
+                    if ($final_price && $final_price < $regular_price) {
+                        $saleLabel = (int)$regular_price ? round(100-($final_price/$regular_price)*100).'% Off' : ''; ?> 
+                        <div class="off-label"><?= /* @noEscape */ $saleLabel;?></div>
+                    <?php } ?>
+                    <div class="product details product-item-details">
+                        <div class="product-list-item-name">
+                            <strong class="product name product-item-name">
+                                <a class="product-item-links"
+                                   href="<?= $block->escapeUrl($_popularProduct->getProductUrl()) ?>">
+                                    <?= /* @noEscape */ $_popularProduct->getName() ?>
+                                </a>
+                            </strong>
+                            <?= /* @noEscape */ $block->getProductPrice($_popularProduct) ?>
+                        </div>
+                        <?php if ($_popularProduct->isSaleable()):?>
+                        <?php $postParams = $block->getAddToCartPostParams($_popularProduct);?>
+                        <form data-role="tocart-form"
+                              data-product-sku="<?= $block->escapeHtml($_popularProduct->getSku()) ?>"
+                              action="<?= $block->escapeUrl($postParams['action']) ?>"
+                              method="post">
+                            <input type="hidden"
+                                   name="product"
+                                   value="<?= /* @noEscape */ $_popularProduct->getId(); ?>">
+                            <input type="hidden"
+                                    name="<?= /* @noEscape */ Action::PARAM_NAME_URL_ENCODED ?>"
+                                    value="<?= /* @noEscape */
+                                        $postParams['data'][Action::PARAM_NAME_URL_ENCODED] ?>">
+                            <?= $block->getBlockHtml('formkey') ?>
+                            <button type="submit"
+                                    title="<?= $block->escapeHtmlAttr(__('Shop Now')) ?>"
+                                    class="action tocart primary">
+                                    <?php echo $this->helper(\Digital\Config\Helper\Data::class)->getCartIcon();?>
+                                    <span><?= $escaper->escapeHtml(__('Shop Now')) ?></span>
+                            </button>
+                        </form>
+                        <?php else:?>
+                            <?php if ($_popularProduct->isAvailable()):?>
+                                <div class="stock available">
+                                    <span><?= $block->escapeHtml(__('In stock')) ?></span>
+                                </div>
+                            <?php else:?>
+                                <div class="stock unavailable tocart" title="<?= $block->escapeHtmlAttr(__('Out of stock')) ?>">
+                                    <span><?= $block->escapeHtml(__('Out of stock')) ?></span>
+                                </div>
+                            <?php endif; ?>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+                <?php $timedelay+=0.2; ?>
+            <?php endforeach; ?>
+        </div>
+        <div class="link">
+            <a class="action primary"
+                href="<?= $block->escapeUrl($block->getBaseUrl().'products.html'); ?>"
+                title="<?= $block->escapeHtml(__('See all products')); ?>">
+                <?= $block->escapeHtml(__('See all products')); ?>
+            </a>
+        </div>
+    </div>
+    </div>
+    </div>
+<?php endif;?>
+<?php /*@codingStandardsIgnoreStart*/ ?>
+<script type="text/x-magento-init">
+    {
+        "[data-role=tocart-form], .form.map.checkout": {
+            "catalogAddToCart": {
+                "product_sku": "<?= /* @NoEscape */ $_popularProduct->getSku() ?>"
+            }
+        }
+    }
+</script>
+<?php /*@codingStandardsIgnoreEnd*/ ?>
+

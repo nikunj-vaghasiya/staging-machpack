@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <move element="product.info" destination="column.main.combine" after="product.info.main" />
+        <move element="page.messages" destination="product.info.form.content" before="product.info.grouped" />
+        <!-- <referenceBlock name="content">
+            <container name="category.wholesale.section" htmlTag="div" htmlClass="product-category-wholesale-section" after="-">
+                <block class="Magento\Catalog\Block\Product\View" name="enquiry_button" as="enquiry_button" template="Magento_Catalog::product/view/enquiry_button.phtml" />
+                <block class="Digital\ProductEnquiry\Block\ProductEnquiry" name="no-stock-enquiry" template="Magento_Catalog::product/view/product-enquiry.phtml" />
+            </container>
+        </referenceBlock> -->
+    </body>
+</page>

@@ -1,0 +1,68 @@
+<?php
+   $_zdcsHelper       = $this->helper('Zdcs\Digital\Helper\Data');
+   $checkModule   = $_zdcsHelper->getModuleName();
+   $subcats         = '';
+   $currentCategory = null;
+   if ($checkModule != 'catalogsearch') {
+       $currentCategory = $block->getCurrentCategory();
+       $subcats         = $block->getCurrentCategoryChild();
+   }
+
+   if ($currentCategory && $currentCategory->getId() != '2' && count($subcats) > 1 && $checkModule != 'catalogsearch') {
+      $x = 1; ?>
+      <div class="catalog-category-main">
+         <?php foreach ($subcats as $subcat) {
+               if ($subcat->getIsActive()) {
+                  $category = $block->getCategory($subcat->getId());?>
+                     <div id="item_<?php echo $x; ?>" class="catalog_category_list_item">
+                        <div class="category-content">
+                           <a href="<?php echo $subcat->getUrl()?>" title="<?php echo $subcat->getName();?>">
+                               <div class="cat-top-box">
+                                 <h4 class="category-name"><?php echo $subcat->getName(); ?></h4>
+                                 <?php $productcount = $subcat->getProductCollection()->Count();
+                                   if ($productcount) { ?>
+                                       <span class="product-count"><?= $productcount; ?></span>
+                                 <?php } ?>
+                               </div>
+                           </a>
+                        </div>
+                     </div>
+                  <?php $x++; ?>
+               <?php } ?>
+            <?php } ?>
+      </div>
+    <script>
+       require(['jquery','digital/homebanner',], function($) {
+          if($(document).width() <= 1023) {
+             if($(".catalog-category-view .catalog-category-main").length){
+                 jQuery('div.catalog-category-main').addClass('owl-carousel');
+                 jQuery(".catalog-category-main").owlCarousel({
+                     nav:false,
+                     dots:false,
+                     smartSpeed:1500,
+                     margin:10,
+                     lazyLoad:1,
+                     autoplay: true,
+                     loop: true,
+                       responsive:{
+                           0:{
+                             items:1,
+                           },
+                           360:{
+                             items:1,
+                           },
+                           639:{
+                             items:2,
+                             margin:10,
+                           },
+                           1023:{
+                               items:3,
+                               margin:10,
+                           },
+                       }
+                 });
+             }
+          }
+       });
+    </script>
+<?php } ?>

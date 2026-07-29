@@ -1,0 +1,9 @@
+<?php
+$product = $block->getProduct();
+$attributeCode = $block->getData('attribute_code');
+
+if ($product && $attributeCode != '') {
+    echo $product->getData($attributeCode);    
+}
+
+?>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AdvancedBreadcrumbs
+ *
+ * @package     Ulmod_AdvancedBreadcrumbs
+ * @author      Ulmod <support@ulmod.com>
+ * @copyright   Copyright (c) 2016 Ulmod (http://www.ulmod.com/)
+ * @license     http://www.ulmod.com/license-agreement.html
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="UlmodAdvancedBreadcrumbsCategoryGridDataProvider" type="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+        <arguments>
+            <argument name="collection" xsi:type="object" shared="false">Ulmod\AdvancedBreadcrumbs\Model\ResourceModel\Breadcrumbs\Category\Collection</argument>
+            <argument name="filterPool" xsi:type="object" shared="false">UlmodAdvancedBreadcrumbsCategoryGridFilterPool</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="UlmodAdvancedBreadcrumbsCategoryGridFilterPool" type="Magento\Framework\View\Element\UiComponent\DataProvider\FilterPool">
+        <arguments>
+            <argument name="appliers" xsi:type="array">
+                <item name="regular" xsi:type="object">Magento\Framework\View\Element\UiComponent\DataProvider\RegularFilter</item>
+                <item name="fulltext" xsi:type="object">Magento\Framework\View\Element\UiComponent\DataProvider\FulltextFilter</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Ulmod\AdvancedBreadcrumbs\Model\ResourceModel\Breadcrumbs\Category\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">catalog_category_entity</argument>
+            <argument name="eventPrefix" xsi:type="string">ulmod_advancedbreadcrumbs_category_grid_collection</argument>
+            <argument name="eventObject" xsi:type="string">ulmod_advancedbreadcrumbs_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Magento\Catalog\Model\ResourceModel\Category</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="ulmod_advancedbreadcrumbs_category_listing_data_source" xsi:type="string">Ulmod\AdvancedBreadcrumbs\Model\ResourceModel\Breadcrumbs\Category\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

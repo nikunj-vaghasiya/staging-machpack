@@ -1,0 +1,279 @@
+.account .page-main { padding: 36px 15px 58px;  max-width: 1200px; }
+.login-container { display: table; width: 100%;  -webkit-box-shadow: -1px 5px 10px rgba(0,0,0,.2); -moz-box-shadow: -1px 5px 10px rgba(0,0,0,.2);  box-shadow: -1px 5px 10px rgba(0,0,0,.2);}
+.login-container>div.block-customer-login { display: table-cell; width: 40%; background: #000; margin: 0; float: none; padding: 30px;  box-sizing: border-box; min-height: 383px;}
+.login-container>div.block-new-customer { display: table-cell; width: 60%;  background: #f5f5f5;  position: relative; z-index: 2; margin: 0; min-height: 383px; float: none; padding: 30px; box-sizing: border-box;}
+.login-container .field.choice .label span { position: relative; top: 2px; }
+.login-container>div .block-title strong { font-weight: 400;  text-transform: uppercase; margin: 0 0 10px; font-size: 20px; line-height: 28px; color: #000; font-family: 'Rubik-Medium'; position: relative; padding-bottom: 15px; display: inline-block; width: 100%;}
+.login-container .block.block-customer-login .block-title strong {color: #fff;}
+.login-container>div .block-title strong:before {  background: url(../images/title-bg2.png) no-repeat 0 0; content: ""; position: absolute;  bottom: 0; left: 0;  width: 26px;  height: 8px;}
+.login-container>div.block-new-customer:after { display: block; content: ""; width: 100%;  height: 100%; position: absolute; left: 0; bottom: 0;  background: url(../images/logo.png) no-repeat center center; background-size: 250px; opacity: .2; z-index: -1;}
+.login-container .block.block-customer-login .fieldset>.field.note, .login-container .block.block-customer-login .fieldset>.field.choice label { color: #fff;  font-size: 15px; line-height: 20px; text-align: left; font-family: 'Rubik-Light';}
+.login-container .block.block-customer-login .fieldset>.actions-toolbar .secondary { float: right;}
+.login-container>div.block-customer-login .actions-toolbar .secondary a.action { color: #eee;  margin-top: 10px;}
+.no-touch .login-container>div.block-customer-login .actions-toolbar .secondary a.action:hover { color: #fff; text-decoration: underline;}
+.login-container>.block .fieldset .actions-toolbar .primary .action:hover { background: #fff; color: #000;}
+.customer-account-login .page-main { max-width: 1170px;}
+.login-container .block-new-customer .actions-toolbar { margin-top: 25px; position: absolute;  bottom: 57px; right: 16px;}
+.form.create.account { width: 100%; max-width: 900px; margin: 0 auto; display: block; background: #f5f5f5; overflow: hidden; -webkit-box-shadow: -1px 5px 10px rgba(0,0,0,.2); -moz-box-shadow: -1px 5px 10px rgba(0,0,0,.2);  box-shadow: -1px 5px 10px rgba(0,0,0,.2);}
+.form.create.account>.fieldset { margin: 0 -10px 20px; padding: 0 15px 0;}
+.form.create.account>fieldset.fieldset.create.info {  padding-top: 15px;}
+.form.create.account>.fieldset .legend { margin-left: 0; padding: 0 10px 0;  margin-bottom: 15px; border: 0;}
+.form.create.account>fieldset .legend span { color: #000; font-size: 24px; font-weight: 500; text-transform: uppercase; margin: 0; line-height: normal;}
+.form.create.account>.fieldset>div.field { width: 50%; vertical-align: top; padding: 0 10px; box-sizing: border-box; margin-bottom: 20px; float: left;}
+.form.create.account>.fieldset>div.field.choice{ width:100%;}
+.form.create.account > .actions-toolbar { padding: 0 15px 15px;}
+.customer-account-create .page-main>.page-title-wrapper .page-title, .customer-account-createpassword .page-main .page-title-wrapper .page-title, .customer-account-forgotpassword .page-main .page-title-wrapper .page-title { display: block; text-align: center; font-size: 34px; margin-top: 0; text-transform: uppercase; font-weight: 500;}
+.page-main>.page-title-wrapper .page-title:before { content: ""; position: absolute; bottom: 0; left: 0; width: 26px; height: 8px; background: url(../images/title-bg.png) no-repeat 0 0;}
+.customer-account-forgotpassword .page-main>.page-title-wrapper .page-title:before, .customer-account-create .page-main>.page-title-wrapper .page-title:before, .customer-account-createpassword .page-main>.page-title-wrapper .page-title:before {  margin: 0 auto; right: 0;}
+.form.password.reset, .form.send.confirmation, .form.password.forget { margin: 0 auto; background: #f5f5f5; padding: 20px; -webkit-box-shadow: -1px 5px 10px rgba(0,0,0,.2); -moz-box-shadow: -1px 5px 10px rgba(0,0,0,.2);  box-shadow: -1px 5px 10px rgba(0,0,0,.2);}
+.account .actions-toolbar>.secondary .action.back, .actions-toolbar>.secondary .action.back { height: 40px; line-height: 40px; padding: 0 15px; min-width: 100px; text-align: center; box-sizing: border-box; display: inline-block; color: #fff; text-transform: uppercase; font-size: 15px; background: #000; font-weight: 500; font-family: 'Rubik-Medium'; -webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease; text-decoration: none;}
+.account .order-details-items .actions-toolbar>.secondary .action.back:after{ display:none;} 
+.customer-address-index .actions-toolbar .primary, .account form#form-validate .actions-toolbar .primary, .customer-account-forgotpassword .actions-toolbar>.primary, .form-create-account .actions-toolbar>.primary { float: right;}
+.customer-address-index .actions-toolbar .primary button, .account form#form-validate .actions-toolbar .primary button, .customer-account-forgotpassword .actions-toolbar>.primary button, .form-create-account .actions-toolbar>.primary button {margin: 0;}
+.form.password.reset .fieldset, .form.send.confirmation .fieldset, .form.password.forget .fieldset { margin-bottom: 10px;}
+.login-container .form-login fieldset {margin: 0;}
+.login-container .fieldset:after, .form.password.forget .fieldset:after { margin: 5px 0; content: attr(data-hasrequired); display: block; letter-spacing: normal; word-spacing: normal; color: #e02b27; font-size: 1.2rem;}
+.no-touch .actions-toolbar>.secondary .action.back:hover { background: #fa5c00; color: #fff;}
+.block .title { display: block; margin-bottom: 10px; }
+.block .title strong { line-height: 1.1; font-size: 1.4rem;}
+.block-collapsible-nav .content { background: #fff; padding: 0;}
+.block-collapsible-nav .item { margin: 0; border-bottom: 1px solid #ccc;}
+.block-collapsible-nav .item a, .block-collapsible-nav .item>strong { color: #717171; display: block;  padding: 12px 10px 12px 20px; font-size: 17px;}
+.block-collapsible-nav .item.current a, .block-collapsible-nav .item.current>strong { background: #000; color: #fff; font-weight: 400;}
+.block-collapsible-nav .item a { text-decoration: none;}
+.no-touch .block-collapsible-nav .item a:hover { background: #000; color: #fff;}
+.account.page-layout-2columns-left .column.main { width: 81.8%;}
+.account .page-main .column.main .block { margin: 0 0 28px; padding: 8px 20px 27px; border: 1px solid #ccc; display: inline-block; width: 100%;}
+html body.account .page-main .block .block-title { position: relative; font-size: 20px; color: #000; text-transform: uppercase; font-family: 'Rubik-Medium'; font-weight: 400; padding-bottom: 10px; margin-bottom: 25px; border-bottom: 1px solid #c6c6c6;}
+html body.account .page-main .block .block-title strong { font-size: 20px; color: #000; text-transform: uppercase; font-family: 'Rubik-Medium'; font-weight: 400;}
+body.account .column.main .page-title-wrapper h1 { margin: 0 0 32px; font-size: 35px; color: #000; text-transform: uppercase; position: relative; padding-bottom: 18px; font-family: 'Rubik-Medium';}
+body.account .column.main .page-title-wrapper h1:before { content: ""; position: absolute; bottom: 0; left: 0; width: 26px; height: 8px; background: url(../images/title-bg.png) no-repeat 0 0;}
+body.account .page-main .block .block-content .box-actions a { position: relative; font-size: 15px; color: #000; text-decoration: none; font-weight: bold;}
+body.account .page-main .block .block-content .box-actions a:before { content: ""; position: absolute; width: 100%; height: 1px; left: 0; bottom: 0; background: #000; -webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease;}
+html body.account .page-main .block .block-content .box-actions a+a { margin-left: 25px;}
+.no-touch body.account .page-main .block .block-content .box-actions a:hover { color: #fa5c00;}
+.no-touch body.account .page-main .block .block-content .box-actions a:hover:before { width: 0; background: #fa5c00;}
+html body.account .page-main .block .block-title a.action { width: auto; height: 35px; padding: 0 20px; background: #000; color: #fff; text-align: center; line-height: 35px; text-transform: uppercase; font-family: 'Rubik-Medium'; font-size: 14px; position: absolute; right: 0; top: 0; text-decoration: none; border-radius: 50px;}
+.no-touch body.account .page-main .block .block-title a.action:hover{    background: #fa5c00;}
+body.account .page-main .block .block-content .box-content a { color: #000; text-decoration: none;}
+.account .table-wrapper { margin-bottom: 10px; overflow-x: auto;}
+.account .order-products-toolbar ~ .actions-toolbar {margin-top: 20px;}
+.account.review-customer-index .actions-toolbar {margin-top: 20px;}
+.account .table-wrapper:last-child { margin: 0;}
+html body.account .page-main .block .block-content table, body.account .table-wrapper table { border: solid 1px #ccc; border-collapse: collapse;}
+.account .table-wrapper .table:not(.totals):not(.cart):not(.table-comparison) {border: solid 1px #ccc; }
+html body.account .page-main .block .block-content table thead tr th, body.account .table-wrapper table thead tr th { background: #000; color: #fff; font-size: 14px; text-transform: uppercase; border: none; padding: 15px 6px 13px; line-height: 1; font-family: 'Rubik-Medium'; font-weight: 400;}
+html body.account .page-main .block .block-content table tbody tr:nth-child(odd), body.account .table-wrapper table tbody tr:nth-child(odd) { background: #f5f5f5;}
+html body.account .page-main .block .block-content table tbody tr td, body.account .table-wrapper table tbody tr td { padding: 10px; font-size: 15px; color: #000; vertical-align: middle; font-family: 'Rubik-Regular';}
+.account .data.table .col.actions { white-space: nowrap;}
+body.account .table-wrapper table tbody tr td.col.actions a { width: 130px; height: 30px; line-height: 30px;  display: inline-block; margin-right: 1px; background: #000; font-size: 13px; font-family: 'Rubik-Medium'; text-transform: uppercase; color: #fff; text-align: center; padding: 0 5px; text-decoration: none; border-radius: 100px;}
+.no-touch body.account .table-wrapper table tbody tr td.col.actions a:hover { background: #fa5c00;}
+.abs-discount-block-desktop .block:nth-child(2)+*, .amazon-addresses .amazon-address:nth-child(2)+*, .login-container .block:nth-child(2)+*, .account .column.main .block:not(.widget) .block-content .box:nth-child(2)+*, .form-address-edit>.fieldset:nth-child(2)+*, .form-edit-account .fieldset:nth-child(2)+*, .storecredit .block:nth-child(2)+*, .paypal-review-discount .block:nth-child(2)+*, .cart-discount .block:nth-child(2)+* { clear: both;}
+body:not(.customer-account-create) fieldset.fieldset.password, body:not(.customer-account-create) .field.password-info, body:not(.customer-account-create) fieldset.fieldset.info { max-width: 600px; width: 49%; margin-bottom: 20px;}
+body:not(.customer-account-create) fieldset.fieldset.password, body:not(.customer-account-create) .field.password-info legend, body:not(.customer-account-create) fieldset.fieldset.info legend, body:not(.customer-account-create) fieldset.fieldset.password legend { margin: 0 0 10px;}
+.wishlist-index-index .products-grid.wishlist>.product-items>.product-item { width: 31%; margin-left: 2%;}
+.wishlist-index-index .column.main .actions-toolbar { margin: 15px 0 30px;}
+.wishlist-index-index .column.main .form-wishlist-items .actions-toolbar>.primary { float: right;}
+.wishlist-index-index .column.main .form-wishlist-items .actions-toolbar>.primary .action {margin-bottom: 0;}
+.wishlist-index-index .column.main .form-wishlist-items .actions-toolbar>.primary .action.tocart { margin-right: 0;}
+.products-grid.wishlist .price-final_price { text-align: center;}
+.products-grid.wishlist .product-item-inner { text-align: center; padding-bottom: 15px;}
+.products-grid.wishlist .product-item-name { text-transform: uppercase; text-align: center;}
+.products-grid.wishlist .product-item .price-box { margin: 15px 0;}
+.products-grid.wishlist .product-item-inner .box-tocart{    display: inline-block;}
+.products-grid.wishlist .product-item-inner .box-tocart .fieldset { margin-bottom: 0;}
+.products-grid.wishlist .product-item-inner .product-item-actions { font-size: 0; display: inline-block;     vertical-align: top;}
+.products-grid.wishlist .product-item-inner .box-tocart .product-item-actions .actions-primary { vertical-align: top;}
+.products-grid.wishlist .product-item-inner .box-tocart .product-item-actions .action.tocart { font-size: 0; text-align: center; padding: 8px 0 0 0; border-radius: 10px; width: 40px; height: 40px;}
+.products-grid.wishlist .product-item-inner .box-tocart .product-item-actions .action.tocart svg{margin-right: 0px; margin-top: 0px;}
+.block-addresses-list .items.addresses { font-size: 0;}
+.block-addresses-list .items.addresses>.item { display: inline-block; font-size: 14px; margin-bottom: 20px; vertical-align: top; width: 48%;}
+.block-addresses-list .items.addresses>.item:nth-last-child(1), .block-addresses-list .items.addresses>.item:nth-last-child(2) { margin-bottom: 0;}
+.form-address-edit .fieldset>.legend { font-size: 22px; text-transform: uppercase; color: #000;  font-family: 'Rubik-Medium'; margin-bottom: 10px; border-bottom: 1px solid #c5c5c5;}
+.form-address-edit .fieldset{ margin-bottom:15px;}
+.order-info-wrap-main { background: #ededed; padding: 15px; box-sizing: border-box;  margin-bottom: 20px; position: relative}
+.order-info-wrap-main .actions-toolbar { text-align: right}
+.order-actions-toolbar .action:not(:last-child) { margin-right: 30px;}
+.order-info-wrap { margin: 0 -10px; font-size: 0;}
+.order-info-wrap>div { display: inline-block; vertical-align: middle; width: 33.33%; padding: 0 10px; box-sizing: border-box; font-size: 17px; margin: 0;}
+.order-info-wrap>div span.label { font-weight: 600; font-size: 17px; color: #000; margin: 0; display: inline-block; vertical-align: middle; margin-right: 5px; line-height: 1}
+.wishlist-index-index .column.main .action.share { display: none; }
+.order-links .item { display: inline-block; vertical-align: top; margin-bottom: 0; margin-right: 40px}
+.order-details-items { padding-top: 15px; border-top: solid 1px #ccc}
+.bulky-item-full-text{ margin-bottom:15px;}
+.order-links .item a,.order-links .item strong { padding: 10px 0; color: #000; display: inline-block; line-height: 1.3; font-size: 20px; text-transform: uppercase; position: relative; font-weight: normal; -webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease;  font-family: 'Rubik-Medium'}
+.order-links .item a:after,.order-links .item strong:after { position: absolute; bottom: 0; left: 0; width: 0; height: 5px; display: block; content: ""; -webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease; background: #fa5c00}
+.order-links .item.current strong:after,.no-touch .order-links .item a:hover:after,.no-touch .order-links .item strong:hover:after { width: 100%}
+html body.account .page-main table tfoot,body.account .table-wrapper table tfoot { background: #efefef}
+html body.account .page-main tfoot tr .mark { font-family: 'Rubik-Medium'; font-size: 20px; color: #000; line-height: 1; text-transform: uppercase; vertical-align: top; background: #efefef}
+html body.account .page-main .table tfoot tr .amount { font-family: 'Rubik-Medium'; font-size: 20px; color: #000; line-height: 1; text-transform: uppercase; vertical-align: top; text-align: right; background: #efefef}
+html body.account .page-main .table tfoot tr:nth-last-child(2) td,html body.account .page-main .table tfoot tr:nth-last-child(2) th { padding-bottom: 26px}
+html body.account .page-main .table tfoot tr:nth-child(1) td,html body.account .page-main .table tfoot tr:nth-child(1) th { padding-top: 26px}
+html body.account .page-main table tfoot tr.grand_total,body.account .table-wrapper table tfoot tr.grand_total { background: #000}
+html body.account .page-main table tfoot tr.grand_total th,html body.account .page-main table tfoot tr.grand_total td.amount,body.account .table-wrapper table tfoot tr.grand_total th,body.account .table-wrapper table tfoot tr.grand_total td.amount { color: #fff; font-size: 24px; font-weight: 600; padding-top: 13px; padding-bottom: 12px; background: #000}
+.order-details-items .table-wrapper+.actions-toolbar { margin-bottom: 10px;}
+html body.account .page-main .block.block-order-details-view .block-content>.box { float: none; display: inline-block; vertical-align: top; margin-right: -4px; width: 25%; padding-right: 15px; box-sizing: border-box; margin-bottom: 30px; border-bottom: 0;}
+.order-details-items.ordered .order-title { display: none;}
+.order-details-items .actions-toolbar a { color: #fa5c00; position: relative; display: inline-block; margin: 0 10px 10px 0;}
+.order-details-items .actions-toolbar a:after { position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; display: block; content: ""; background: #fa5c00; -webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease;}
+.no-touch .order-details-items .actions-toolbar a:hover:after { width: 0;}
+.order-details-items .order-title { border-bottom: 1px solid #ccc; padding: 0 0 10px; margin-top: 0px; position:relative;}
+.order-details-items .order-title>strong { font-size: 2.4rem; font-weight: 300; display: inline-block; width: 100%;}
+.order-details-items .order-title .action { margin: 0 10px 10px 0; display: inline-block;  position: relative;}
+.order-details-items .order-title .action:after { position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; display: block; content: ""; background: #fa5c00; -webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease;}
+.form-wishlist-items {margin: 10px 0;}
+.order-details-items .order-tracking { display: inline-block; padding: 5px 0;     margin: 0;}
+.order-details-items .order-tracking .tracking-title, .order-details-items .order-tracking .tracking-content { display: inline-block;}
+.wishlist-index-index .product-item-actions a { width: 40px; height: 40px; display: inline-block; text-align: center; line-height: 40px; border-radius: 10px;}
+.products-grid.wishlist .product-item-actions>* { margin-right: 15px;}
+.products-grid.wishlist .product-item-actions>* .action.tocart{    font-size: 14px;}
+.wishlist-index-index .product-item-actions a.action.edit { background: #000;}
+.no-touch .wishlist-index-index .product-item-actions a.action.edit:hover{ background: #fa5c00;}
+.wishlist-index-index .product-item-actions a.btn-remove { background: #fa5c00;}
+.no-touch .wishlist-index-index .product-item-actions a.btn-remove:hover { background: #000;}
+
+
+.products-grid.wishlist .product-item-actions .action.edit>span, .products-grid.wishlist .product-item-actions .action.delete>span { border: 0; clip: rect(0,0,0,0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px;}
+.products-grid.wishlist .product-item-comment { display: block; height: 42px; margin: 10px 0; display: none;}
+.products-grid.wishlist .product-item-actions .action.edit:before, .products-grid.wishlist .product-item-actions .action.delete:before { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-size: 18px; line-height: 20px; color: #fff; content: '\e601'; font-family: 'luma-icons'; vertical-align: middle; display: inline-block; font-weight: 400; overflow: hidden; speak: never; text-align: center;}
+.products-grid.wishlist .product-item-actions .action.delete:before { content: '\e604';}
+body.page-print .order-info-wrap>div { display: inline-block; vertical-align: middle; width: 50%; }
+body.page-print { height: 99%;}
+body.page-print { margin-top: 0;}
+body.page-print .actions-toolbar>.secondary .action.back, body.page-print .actions-toolbar>.secondary .action.back{ display:none;}
+body.page-print .bulky-item span{padding: 0; background: transparent; color: #000;}
+.page-print.account .page-main { padding-bottom: 0; padding-top: 15px;}
+.page-print .page-title-wrapper { margin-top: 0;}
+.paypal-review .table-paypal-review-items .col.price .price-including-tax, .paypal-review .table-paypal-review-items .col.price .price-excluding-tax, .paypal-review .table-paypal-review-items .col.subtotal .price-including-tax, .paypal-review .table-paypal-review-items .col.subtotal .price-excluding-tax, .cart.table-wrapper .col.price .price-including-tax, .cart.table-wrapper .col.price .price-excluding-tax, .cart.table-wrapper .col.subtotal .price-including-tax, .cart.table-wrapper .col.subtotal .price-excluding-tax, .cart.table-wrapper .col.msrp .price-including-tax, .cart.table-wrapper .col.msrp .price-excluding-tax, .order-details-items .col.price .price-including-tax, .order-details-items .col.price .price-excluding-tax, .order-details-items .col.subtotal .price-including-tax, .order-details-items .col.subtotal .price-excluding-tax { font-size: 1.6rem;}
+.account .column.main .order-details-items .table-wrapper .data.table>thead>tr>th.subtotal, .account .column.main .order-details-items .table-wrapper .data.table>tbody>tr>td.subtotal, .cart.table-wrapper .col.price, .order-items.table-wrapper .col.price, .cart.table-wrapper .col.qty, .order-items.table-wrapper .col.qty, .cart.table-wrapper .col.subtotal, .order-items.table-wrapper .col.subtotal, .cart.table-wrapper .col.msrp, .order-items.table-wrapper .col.msrp { text-align: right; border-bottom: none 0px;}
+.page-print .order-info-wrap > .actions-toolbar.order-actions-toolbar, .page-print .footer-bottom { display: none;}
+.no-touch .page-print .logo { float: left;}
+.page-print .order-info-wrap-main { clear: both;}
+.page-print .page-title:before { display: none;}
+.page-print .page-title { float: right; margin: 0 0 30px;}
+.magento-rma-returns-returns .page-main .page-title-wrapper .order-date .label, .magento-rma-returns-view .page-main .page-title-wrapper .order-date .label, .magento-rma-guest-returns .page-main .page-title-wrapper .order-date .label, .account .page-main .page-title-wrapper .order-date .label, [class^=sales-guest-] .page-main .page-title-wrapper .order-date .label, .sales-guest-view .page-main .page-title-wrapper .order-date .label, .magento-rma-guest-returns .page-main .page-title-wrapper .order-date .label { display: none;}
+.products-grid.wishlist .box-tocart .label { display: inline-block; vertical-align: top; line-height: 40px; margin: 0 4px 0 0;}
+.products-grid.wishlist .box-tocart .control {display: inline-block; vertical-align: top;}
+.login-container>.block .fieldset .actions-toolbar .primary .action, .login-container .block-new-customer .actions-toolbar .primary .action{ min-width: 120px; text-align: center; width: 100%;}
+.account  .order-products-toolbar.toolbar { min-height:auto; }
+.account  .order-products-toolbar.toolbar.bottom .pager { display:flex; justify-content:space-between; align-items:center; }
+.account  .order-products-toolbar.toolbar .limiter-options { margin-right:0;  border: 1px solid #cccccc; padding: 5px 10px; width: 80px; border-radius: 6px; } 
+.account  .order-products-toolbar.toolbar .limiter-label:after { content:":"; }
+.account .fieldset > .field.choice .label span { position: relative; top: 4px; }
+.account .order-details-items.invoice .order-title { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 0; }
+.account .order-details-items.invoice .action { margin: 0; }
+.account .page-main table tfoot tr.grand_total th strong,
+.account .page-main table tfoot tr.grand_total td strong { font-weight: normal; }
+.page-print .logo img { width: 200px; }
+.account .page-main .column.main .block.block-reviews-dashboard ol{ margin:0; padding:0; }
+.account .page-main .column.main .block.block-reviews-dashboard ol li{margin:0;padding: 10px 0;display:inline-block;width:100%;border-bottom: solid 1px #ccc;}
+.account .page-main .column.main .block.block-reviews-dashboard ol li:last-child{ border:none 0px; padding-bottom:0;}
+.account .page-main .column.main .block.block-reviews-dashboard ol li .product-name{margin:0;padding:0;display:inline-block;}
+.account .page-main .column.main .block.block-reviews-dashboard ol li .product-name a, .account .table-wrapper .product-name a{font-size:14px;color:#000;font-weight:normal;font-family: 'Rubik-Medium';}
+.no-touch .account .page-main .column.main .block.block-reviews-dashboard ol li .product-name a:hover, .no-touch .account .table-wrapper .product-name a:hover{ color:#fa5c01;}
+.account .page-main .column.main .block.block-reviews-dashboard ol li .rating-summary{margin:0;padding:0;float:right;}
+.account .page-main .column.main .block.block-reviews-dashboard ol li .label, .account .page-main .column.main .block.block-reviews-dashboard ol li .rating-result{margin:0; padding:0; display:inline-block;}
+.customer-review .product-media { float: left; margin-right: 3%; max-width: 285px; width: 30%; border: solid 2px #eee;     margin-bottom: 15px;}
+.customer-review .review-details .customer-review-rating { margin-bottom: 10px;}
+.customer-review .review-details .review-title { line-height: 1.1; font-size: 22px; margin-top: 10px; margin-bottom: 10px;}
+.customer-review .review-details .review-content { margin-bottom: 20px; font-size: 17px; line-height: 1.6;}
+.rating-summary .rating-result { width: inherit; display: inline-block;  position: relative; vertical-align: middle;}
+.rating-summary .rating-result>span { display: block; overflow: hidden;}
+.rating-summary .rating-result:before { left: 0; position: absolute; top: 0; width: 100%;  z-index: 1;  -webkit-font-smoothing: antialiased; color: #ccc; font-family: 'luma-icons';  font-size: 13px; height: 28px; letter-spacing: 4px; line-height: 28px; content: '\e605''\e605''\e605''\e605''\e605'; display: block; font-style: normal; font-weight: 400; speak: none;}
+.rating-summary .rating-result>span:before { position: relative; z-index: 2; -webkit-font-smoothing: antialiased; color: #fa5c01; font-family: 'luma-icons'; font-size: 13px; height: 28px; letter-spacing: 4px; line-height: 28px; content: '\e605''\e605''\e605''\e605''\e605';  display: block; font-style: normal; font-weight: 400; speak: none;}
+.rating-summary .rating-result>span span { border: 0; clip: rect(0,0,0,0); height: 1px; margin: -1px;  overflow: hidden;  padding: 0; position: absolute; width: 1px;}
+.product-reviews-summary.short { text-align: center;}
+.toolbar.wishlist-toolbar br { display: none;}
+.toolbar.wishlist-toolbar .pager { display: flex; justify-content: space-between; align-items: center;}
+.toolbar.wishlist-toolbar .pager .limiter {float: right;}
+.toolbar.wishlist-toolbar .limiter-options{margin-right: 0;border: 1px solid #cccccc;padding: 5px 10px;width: 80px;border-radius: 6px;}
+
+@media all and (min-width: 1024px),print {
+.account .column.main .block.block-order-details-view .block-content:not(.widget) .box, [class^=sales-guest-] .column.main .block.block-order-details-view .block-content:not(.widget) .box, .sales-guest-view .column.main .block.block-order-details-view .block-content:not(.widget) .box { clear: none; float: none; width: 25%; display: inline-block; vertical-align: top; margin: 0 -4px 0 0;}
+.customer-address-form .form-address-edit .fieldset { margin: 0 -10px; width: 50%;}
+.form.password.reset, .form.send.confirmation, .form.password.forget, .form.search.advanced, .form.form-orders-search { max-width: 600px; width: 50%;}
+.form.create.account { width: 100%; max-width: 900px;}
+.account.page-layout-2columns-left .sidebar-main, .account.page-layout-2columns-left .sidebar-additional { width: 18.2%; margin-top: 0;}
+.account.page-layout-2columns-left .sidebar-main { padding-right: 0;}
+.abs-visually-hidden-desktop, .modes-label, .block-search .label, .block-collapsible-nav .title {  border: 0; clip: rect(0,0,0,0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px;}
+.abs-blocks-2columns, .abs-discount-block-desktop .block, .amazon-addresses .amazon-address, .login-container .block, .account .column.main .block:not(.widget) .block-content .box, .storecredit .block, .paypal-review-discount .block, .cart-discount .block { width: 48%;}
+.abs-discount-block-desktop .block:nth-child(1), .amazon-addresses .amazon-address:nth-child(1), .login-container .block:nth-child(1), .account .column.main .block:not(.widget) .block-content .box:nth-child(1), .form-address-edit>.fieldset:nth-child(1), .form-edit-account .fieldset:nth-child(1), .storecredit .block:nth-child(1), .paypal-review-discount .block:nth-child(1), .cart-discount .block:nth-child(1) { clear: left; float: left;}
+.abs-discount-block-desktop .block:nth-child(2), .amazon-addresses .amazon-address:nth-child(2), .login-container .block:nth-child(2), .account .column.main .block:not(.widget) .block-content .box:nth-child(2), .form-address-edit>.fieldset:nth-child(2), .form-edit-account .fieldset:nth-child(2), .storecredit .block:nth-child(2), .paypal-review-discount .block:nth-child(2), .cart-discount .block:nth-child(2) { float: right;}
+.account .column.main .block:not(.widget) .block-content:before, .account .column.main .block:not(.widget) .block-content:after { content: ''; display: table;}
+body.account .page-main .block .block-content .box-content { margin: 0 0 5px; min-height: 50px;}
+.block-order-details-comments .comment-date { clear: left; float: left;  margin-right: 50px; max-width: 90px; font-weight: 600;}
+}
+
+@media (max-width: 1199px) {
+.login-container>div { padding: 15px !important } 
+body:not(.customer-account-create) fieldset.fieldset.password, body:not(.customer-account-create) .field.password-info, body:not(.customer-account-create) fieldset.fieldset.info{ max-width:100%;     width: 100%;}
+.block-collapsible-nav .item a, .block-collapsible-nav .item>strong{ font-size: 15px;  padding: 12px 10px 12px 10px;}
+.products-grid.wishlist .product-item-actions>* .action.tocart{    width: 150px;}
+.login-container>div.block-new-customer:after { background: 0 0;}
+}
+
+@media (max-width: 1023px) {
+.account.page-layout-2columns-left .sidebar-main, .account.page-layout-2columns-left .sidebar-additional { width: 100%; float: none; -ms-flex-order: 1; -webkit-order: 1; order: 1;     padding-right: 0;}
+.account.page-layout-2columns-left .column.main { width: 100%; float: none; padding-left: 0; margin-top: 0; -ms-flex-order: 2; -webkit-order: 2; order: 2;}
+.block-collapsible-nav .title strong { font-size: 18px; text-transform: uppercase; color: #fff; padding: 14px 15px 11px; background: #fa5c00; display: block; position: relative;}
+.block-collapsible-nav-content { height: 0; -webkit-transform: scale(1,0); -webkit-transform-origin: 0 0; -webkit-transition: -webkit-transform linear .3s,visibility 0s linear .3s; transform: scale(1,0); transform-origin: 0 0;	transition: transform linear .3s,visibility 0s linear .3s; background: #fff; padding: 0; }
+.block-collapsible-nav-content.active { height: auto; -webkit-transform: scale(1,1); -webkit-transition: -webkit-transform linear .3s,visibility 0s linear 0s; transform: scale(1,1); transition: transform linear .3s,visibility 0s linear 0s;}
+.abs-toggling-title-mobile, .block-wishlist-management .wishlist-select .wishlist-name, .block-collapsible-nav .title {	padding: 0; margin: 0; position: relative;}
+.account .block-collapsible-nav .title:after { position: absolute; top: 0; right: 0; width: 42px; height: 100%; display: block; content: ""; background: url(../images/nav-arrow.svg) no-repeat center center; background-size: 12px; transform: rotate(90deg);	-webkit-transition: all .5s ease; -moz-transition: all .5s ease; transition: all .5s ease;	margin: 0;}
+.account .block-collapsible-nav .title.active:after { transform: rotate(-90deg);}
+.account.page-layout-2columns-left .sidebar-main .block { margin-bottom: 20px;}
+.account .columns { display: -webkit-flex;  display: -ms-flexbox; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; box-sizing: border-box;}
+.account .columns .column.main .block-order-details-view .block-content .box-order-billing-method {margin-bottom: 0;}
+.customer-address-index .actions-toolbar .primary button, .account form#form-validate .actions-toolbar .primary button, .customer-account-forgotpassword .actions-toolbar>.primary button, .form-create-account .actions-toolbar>.primary button { font-size: 1.5rem;}
+.page-main { padding:30px 15px}
+body.account .column.main .page-title-wrapper h1 { font-size: 20px; margin-bottom: 15px;}
+html body.account .page-main .block .block-title { margin-bottom: 10px;}
+.paypal-review .block .box-title, .account .column.main .block:not(.widget) .box-title, .multicheckout .box-title, .magento-rma-guest-returns .column.main .block:not(.widget) .box-title, [class^=sales-guest-] .column.main .block:not(.widget) .box-title, .sales-guest-view .column.main .block:not(.widget) .box-title { display: inline-block; margin: 0 0 15px;}
+body.account .table-wrapper table tbody tr td.col.actions a { width: auto; padding: 0 7px; font-size: 13px; text-transform: inherit;}
+body:not(.customer-account-create) fieldset.fieldset.password, body:not(.customer-account-create) .field.password-info, body:not(.customer-account-create) fieldset.fieldset.info { max-width: 100%;}
+html body.account .page-main .block .block-title { margin-bottom: 10px;}
+}
+
+@media (max-width: 850px) {
+.login-container>div.block-customer-login { display:block; width: 100%;  min-height: inherit }
+.login-container>div.block-new-customer { display: block; width: 100%;  min-height: inherit}
+.login-container .block-new-customer .actions-toolbar { margin-top: 0; bottom: 0; right: 0; width: 100%;  left: 0; margin: 0 auto; position: relative}
+.customer-account-login .page-main>.page-title-wrapper .page-title { margin-top: 0; font-size: 24px}
+}
+
+@media (max-width: 767px) {
+.login-container .block.block-customer-login .fieldset>.actions-toolbar .secondary { margin: 10px 0 0; }
+.login-container .fieldset:after, .form.password.forget .fieldset:after { margin: 12px 0 0; }
+.order-info-wrap>div.actions-toolbar { display: none;}
+.order-info-wrap>div { display: block; text-align: left; width: 100%; margin: 0 0 10px;}
+.account .column.main .block .block-content .box:not(:last-child) { border-bottom: 1px solid #ccc; padding-bottom: 10px; margin-bottom: 10px;}
+.account .column.main .block:not(.widget) .block-content .box { width: 100%; padding-right: 0; }
+}
+
+@media (max-width: 639px) {
+.wishlist-index-index .products-grid.wishlist>.product-items>.product-item { width: 47%; margin-bottom: 20px; }
+.cart.table-wrapper .col.price, .order-items.table-wrapper .col.price, .cart.table-wrapper .col.qty, .order-items.table-wrapper .col.qty, .cart.table-wrapper .col.subtotal, .order-items.table-wrapper .col.subtotal, .cart.table-wrapper .col.msrp, .order-items.table-wrapper .col.msrp, .account .column.main .order-details-items .table-wrapper .data.table>thead>tr>th.subtotal, .account .column.main .order-details-items .table-wrapper .data.table>tbody>tr>td.subtotal, .cart.table-wrapper .col.price, .order-items.table-wrapper .col.price, .cart.table-wrapper .col.qty, .order-items.table-wrapper .col.qty, .cart.table-wrapper .col.subtotal, .order-items.table-wrapper .col.subtotal, .cart.table-wrapper .col.msrp, .order-items.table-wrapper .col.msrp { text-align: left; }
+.table-wrapper .table:not(.totals):not(.cart):not(.table-comparison)>tbody>tr td[data-th]:before, .table-wrapper .table:not(.totals):not(.cart):not(.table-comparison)>tbody>tr th[data-th]:before { padding-right: 10px; content: attr(data-th) ': '; display: inline-block; color: #111; font-weight: 700;	}
+.account .table-order-items .product-item-name { display: inline-block;	margin: 0; height: auto; vertical-align: middle;}
+.order-details-items .col.price .price-including-tax, .order-details-items .col.subtotal .price-including-tax, .order-details-items .col.price .price-excluding-tax, .order-details-items .col.subtotal .price-excluding-tax { display: inline-block;}
+.order-details-items .items-qty { display: inline-block; vertical-align: top;}
+.abs-sidebar-totals-mobile th:before, .abs-sidebar-totals-mobile td:before, .account .table-billing-agreements .col.actions:before, .account .table-billing-agreements-related .col.actions:before, .table-wrapper.comparison .table-comparison>tbody>tr>th:before, .table-wrapper.comparison .table-comparison>tbody>tr>td:before, .cart .table.items .col.item:before, .cart .table.items .item-actions td:before, .account .table-giftregistry .col.actions:before, .table.grouped>tbody>tr>td:before, .account .table-reviews .col.actions:before, .account .table-order-items .col.actions:before, .account .table-order-items .col.options:before, .cart-totals .totals th:before, .cart-totals .totals td:before, .opc-block-summary .totals th:before, .opc-block-summary .totals td:before { border: 0; clip: rect(0,0,0,0); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute; width: 1px;}
+.account .table-wrapper {border: 0;}
+.account .page-main .column.main .block { padding: 10px;}
+html body.account .page-main tfoot tr .mark, html body.account .page-main .table tfoot tr .amount, html body.account .page-main table tfoot tr.grand_total th, html body.account .page-main table tfoot tr.grand_total td.amount, body.account .table-wrapper table tfoot tr.grand_total th, body.account .table-wrapper table tfoot tr.grand_total td.amount { font-size: 15px;}
+.customer-account-create .page-main>.page-title-wrapper .page-title, .customer-account-createpassword .page-main .page-title-wrapper .page-title, .customer-account-forgotpassword .page-main .page-title-wrapper .page-title { font-size: 17px;}
+.customer-account-forgotpassword .actions-toolbar>.secondary .action.back, .customer-account-forgotpassword .actions-toolbar>.primary button, .customer-account-create .actions-toolbar>.secondary .action.back, .customer-account-create .actions-toolbar>.primary button { padding: 0 15px; font-size: 12px; min-width: inherit; width: auto; margin: 0;}
+.form.create.account>.fieldset>div.field { float: none; width: 100%; margin-bottom: 10px;}
+html body.account .page-main .block .block-title a.action { position: static; padding: 0 15px; width: auto; display: block;	margin: 10px 0 0; font-size: 14px; max-width: 180px;}
+html body.account .page-main .block .block-title strong {font-size: 15px;}
+.form.create.account>fieldset .legend span { font-size: 15px;}
+.table-wrapper .table:not(.totals):not(.table-comparison) tfoot { display: inline-block; width: 100%;}
+}
+
+@media (max-width: 567px) {
+.order-links .item { width: 100%; margin: 0;}
+.wishlist-index-index .products-grid.wishlist>.product-items>.product-item { width: 100%; margin: 0px;	}
+.wishlist-index-index .column.main .form-wishlist-items .actions-toolbar>.primary .update, .wishlist-index-index .column.main .form-wishlist-items .actions-toolbar>.primary .tocart { display: inline-block; width: 100%; margin: 5px 0; }
+.wishlist-index-index .column.main .form-wishlist-items .actions-toolbar>.primary {	float: none;}
+.customer-review .product-media{ max-width: 100%; width: 100%;}
+}

@@ -1,0 +1,121 @@
+<?php /* @codingStandardsIgnoreStart */ $helper = $this->helper(\Digital\Contactus\Helper\Data::class);
+$storeID = $this->getStoreId(); /* @codingStandardsIgnoreEnd */ ?>
+<?php if ($helper->isEnabled()): ?>
+    <?php $siteKey = $helper->Sitekey();?>
+<script src="https://www.google.com/recaptcha/api.js?render=<?= /* @noEscape */ trim($siteKey); ?>"></script>
+
+<div class="container">
+  <div class="contact-content">
+    <form class="form contact"
+      action="<?= /* @noEscape */ $block->getBaseUrl().'contact-us/index/post';?>"
+      id="contact-form"
+      method="post"
+      data-mage-init='{"validation":{}}'>
+      <fieldset class="fieldset">
+        <h2><?= $block->escapeHtmlAttr(__('Get In Touch')) ?></h2>
+        <div class="contact-box">
+          <input type="hidden" class="website-id" name="stores" id ="<?= /* @noEscape */ $block->getStoreId() ?>"
+          value="<?= /* @noEscape */ $block->getStoreId() ?>">
+          <input type="hidden" name="recaptcha_response" id="contactrecaptchaResponse">
+          <div class="field name required">
+            <div class="field-inner">
+              <div class="control">
+                <?php /* @codingStandardsIgnoreStart */ ?>
+                <input name="name" placeholder="<?= $block->escapeHtmlAttr(__('Name*'));?>"
+                id="name" title="<?= $block->escapeHtmlAttr(__('Name')); ?>"
+                value="<?= $block->escapeHtmlAttr($helper->getPostValue('name')
+                ?: $this->helper('Magento\Contact\Helper\Data')->getUserName()) ?>"
+                class="input-text" type="text" data-validate="{required:true}" maxlength="100"/>
+                <?php /* @codingStandardsIgnoreEnd */ ?>
+              </div>
+            </div>
+          </div>
+          <div class="field email required">
+            <div class="field-inner">
+              <div class="control">
+                <input name="email" id="email" title="<?= $block->escapeHtmlAttr(__('Email')) ?>"
+                placeholder="<?= $block->escapeHtmlAttr(__('Email*')) ?>"
+                value="<?= $block->escapeHtmlAttr($helper->getPostValue('email') ?: $helper->CustomerEmail())?>"
+                class="input-text" type="email" data-validate="{required:true, 'validate-email':true}" maxlength="75"/>
+              </div>
+            </div>
+          </div>
+          <div class="field phone required">
+            <div class="field-inner">
+              <div class="control">
+                <input name="phone" id="phone" placeholder="<?= $block->escapeHtmlAttr(__('Phone*')); ?>"
+                title="<?= $block->escapeHtmlAttr(__('Phone')) ?>" class="input-text"
+                value="<?= $block->escapeHtmlAttr($helper->getPostValue('phone'))?>"
+                data-validate="{required:true}" type="number" maxlength="10" />
+              </div>
+            </div>
+          </div>
+          <div class="field company-name">
+            <div class="field-inner">
+              <div class="control">
+                <input name="company" placeholder="<?= /* @noEscape */ $block->escapeHtmlAttr(__('Company Name'));?>"
+                id="company" title="<?= /* @noEscape */ $block->escapeHtmlAttr(__('Company Name'))?>"
+                value="<?= $block->escapeHtmlAttr($helper->getPostValue('company'))?>"
+                class="input-text" type="text" maxlength="100"/>
+              </div>
+            </div>
+          </div>
+          <div class="field message required">
+            <div class="field-inner">
+              <div class="control">
+                <textarea name="message" placeholder="<?= $block->escapeHtmlAttr(__('Message*')) ?>"
+                  id="message" title="<?= $block->escapeHtmlAttr(__('Message')) ?>"
+                  class="input-text" cols="5" rows="3" data-validate="{required:true}"
+                  maxlength="2000"><?= $block->escapeHtmlAttr($helper->getPostValue('message'))?></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="field btn-wrap">
+            <div class="required">
+              <div style="display:none;">
+                <label>Keep this field blank</label>
+                <input type="text" name="hidecaptcha" id="honeypot" />
+              </div>
+              <div class="field-inner">
+                <div class="primary">
+                  <input type="hidden" name="hideit" id="hideit" value="" />
+                  <button type="submit" title="<?= $block->escapeHtmlAttr(__('Submit')) ?>"
+                    class="action btn submit btn-blue primary"> <span>
+                  <?= $block->escapeHtml(__('Submit')) ?>
+                  </span> </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+  <div class="contactusdetails">
+    <?php /* @codingStandardsIgnoreStart */ ?>
+    <?= /* @noEscape */ $block->getLayout()->createBlock("Magento\Framework\View\Element\Template")
+    ->setTemplate("Magento_Theme::html/contact-details.phtml")->toHtml() ?>
+    <?php /* @codingStandardsIgnoreEnd */ ?>
+  </div>
+</div>
+<script>
+ require([
+        'jquery',
+    ], function($) {
+        var contact = $('#contact-form');
+        grecaptcha.ready(function () {
+            grecaptchaExecute(grecaptcha);
+        });
+
+        setInterval(function(){
+            grecaptchaExecute(grecaptcha);
+        },60000);
+    });
+ function grecaptchaExecute(grecaptcha){
+    grecaptcha.execute('<?= /* @noEscape */ $siteKey?>', { action: 'contact' }).then(function (token) {
+        var recaptchaResponse = document.getElementById('contactrecaptchaResponse');
+        recaptchaResponse.value = token;
+    });
+}
+</script>
+<?php endif;?>

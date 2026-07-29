@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2015 Digital. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../Backend/etc/menu.xsd">
+    <menu>
+        <!--<add id="zdcs::base" title="Digital" module="Digital_Faq" sortOrder="90" resource="Digital_Faq::sample"/>-->
+        <add id="Digital_Faq::parent" title="FAQ" module="Digital_Faq" sortOrder="110" resource="Digital_Faq::parent" parent="Zdcs_Digital::23Digital" />
+        <add id="Digital_Faq::faq" title="Manage FAQ" module="Digital_Faq" sortOrder="40" parent="Digital_Faq::parent" action="faq/faq/" resource="Digital_Faq::faq"/>
+        <add id="Digital_Faq::category" title="Manage FAQ Category" module="Digital_Faq" sortOrder="50" parent="Digital_Faq::parent" action="faq/category/" resource="Digital_Faq::category"/>
+        <add id="Digital_Faq::settings" title="Configuration" module="Digital_Faq" sortOrder="60" parent="Digital_Faq::parent" resource="Digital_Faq::settings" action="adminhtml/system_config/edit/section/faq_section" />
+    </menu>
+</config>

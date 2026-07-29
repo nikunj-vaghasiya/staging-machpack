@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd" layout="1column">
+    <head>
+        <css src="css/listing.css" />
+    </head>
+    <body>
+        <referenceBlock name="category.product.addto.compare" remove="true" />
+        <referenceBlock name="catalog.compare.sidebar" remove="true"/>
+        <referenceBlock name="wishlist_sidebar" remove="true"/>
+        <referenceBlock name="sale.reorder.sidebar" remove="true"/>
+         <referenceContainer name="page.top">
+            <container name="cms.page.banner" label="banner" as="inner-main-banner" after="-" htmlTag="div" htmlClass="inner-main-banner">
+                    <container name="cms.breadcrumbs.title" label="title-breadcrumb" as="title-breadcrumb" after="-" htmlTag="div" htmlClass="cms-title-breadcrumb">
+                        <block class="Zdcs\Digital\Block\Category\View\CategoryList" name="catalog.category.lists" as="catalog_category_lists" template="Magento_Catalog::category/list.phtml" after="-"/>
+                    </container>
+            </container>
+        </referenceContainer>
+        <move element="page.main.title" destination="cms.breadcrumbs.title" after="breadcrumbs"/>
+        <move element="breadcrumbs" destination="cms.breadcrumbs.title" before="-" />
+        <move element="category.description" destination="content" after="-" />
+    </body>
+</page>

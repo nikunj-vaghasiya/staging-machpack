@@ -1,0 +1,26 @@
+<!--The 'step_code' value from the .js file should be used-->
+<li id="digi-cart-step" data-bind="css: (isVisible() ? '_active' : (isProcessed() ? '_complete' : ''))">
+    <div class="step-title" data-role="title">
+        <span class="step-icon"></span>
+        <div class="step-heading">
+            <!-- ko i18n: 'Cart'--><!-- /ko -->
+            <a data-bind="attr: { href: getCartUrl()}"><span class="step-edit">Edit</span></a>
+        </div>
+        <div id="checkout-step-title" class="cart-content" data-role="content">
+            <span data-bind="text: getCartItemsCount()"></span>
+            <!-- ko if: getCartItemsCount() === 1 --><!-- ko i18n: 'Item' --><!-- /ko --><!-- /ko -->
+            <!-- ko if: getCartItemsCount() > 1 --><!-- ko i18n: 'Items' --><!-- /ko --><!-- /ko -->        
+            <span data-bind="text: getSubTotal()"></span>
+            <!-- <form data-bind="submit: navigateToNextStep" novalidate="novalidate">
+                <div class="actions-toolbar">
+                    <div class="primary">
+                        <input type="text" placeholder="Custom Field" class="form-control"/>
+                        <button data-role="opc-continue" type="submit" class="button action continue primary">
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </form> -->
+        </div>
+    </div>
+</li>

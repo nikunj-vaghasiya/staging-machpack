@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+
+/** @var $block \Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove */
+?>
+<?php $helper = $this->helper('Digital\Config\Helper\Data');?>
+<?php $_message = __('Are you sure you would like to remove this item from the cart?'); ?>
+<a onclick="javascript:openConfirmDeletePopup(jQuery(this),'<?php echo $_message; ?>','#action-delete');" href="#" title="Remove item" class="action action-delete">
+	<?php echo $helper->getRemoveSvgIcon(); ?>
+</a>
+<a id="action-delete"
+	href="#"
+   title="<?= $block->escapeHtml(__('Remove item')) ?>"
+   style="display:none !important;"
+   class="action delete"
+   data-post='<?= /* @escapeNotVerified */ $block->getDeletePostJson() ?>'>
+   <?php echo $helper->getRemoveSvgIcon(); ?>
+</a>
+<script>
+function openConfirmDeletePopup(element,message,triggerClass,url){
+    require(['jquery', 'Magento_Ui/js/modal/confirm'], function($,confirm) {
+        confirm({
+            autoOpen:true,
+            clickableOverlay:true,
+            modalClass:'confirm',
+            content:message,
+            actions: {
+                confirm: function(){
+                    if(url && url != ''){
+                        window.location.href= url;
+                    }else if(element != '' && jQuery(element) && jQuery(element).length){
+                        jQuery(element).next(triggerClass).trigger('click');
+                    } else if(jQuery(triggerClass).length){
+                        jQuery(triggerClass).trigger('click');
+                    }
+                }
+            }
+        });
+    });
+}
+</script>

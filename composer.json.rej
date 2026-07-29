@@ -1,0 +1,10 @@
+--- composer.json
++++ composer.json
+@@ -29,5 +29,6 @@
+     "suggest": {
+         "magento/module-cookie": "100.4.*",
+         "magento/module-customer-sample-data": "Sample Data version: 100.4.*",
+-        "magento/module-webapi": "100.4.*"
++        "magento/module-webapi": "100.4.*",
++        "magento/module-asynchronous-operations": "100.4.*"
+     },
